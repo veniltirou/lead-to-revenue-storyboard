@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6: Alex Turns the Fix into Knowledge — Knowledge Articles in Fusion B2B Service | Oracle CX Storyboard Series</title>
+  <meta name="description" content="Alex turns a resolved service request into a knowledge article in Oracle Fusion B2B Service: draft from the SR, user groups, optional approval, versions, reuse, and a customer who solves it herself.">
+  <meta name="author" content="Venil Tirou">
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Oracle CX Storyboard Series">
+  <meta property="og:title" content="Alex Turns the Fix into Knowledge — Knowledge Articles in Fusion B2B Service">
+  <meta property="og:description" content="Alex turns a resolved service request into a knowledge article in Oracle Fusion B2B Service: draft from the SR, user groups, optional approval, versions, reuse, and a customer who solves it herself.">
+  <meta property="og:url" content="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/">
+  <meta property="og:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/Scene06.png">
+  <meta property="og:image:alt" content="Alex publishing a knowledge article for agents: version 1.0, user group Agents">
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alex Turns the Fix into Knowledge — Knowledge Articles in Fusion B2B Service">
+  <meta name="twitter:description" content="Alex turns a resolved service request into a knowledge article in Oracle Fusion B2B Service: draft from the SR, user groups, optional approval, versions, reuse, and a customer who solves it herself.">
+  <meta name="twitter:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/Scene06.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: #1a1a2e;
+      color: #ccc;
+      padding: 30px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar .logo {
+      padding: 0 20px 24px 20px;
+      border-bottom: 1px solid #333;
+      margin-bottom: 20px;
+    }
+    .sidebar .logo h2 { color: #ff6b2b; font-size: 1em; line-height: 1.5; }
+    .sidebar .logo p { color: #888; font-size: 0.78em; margin-top: 6px; }
+    .sidebar ul { list-style: none; }
+    .sidebar ul .section-label {
+      color: #ff9a5c;
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      padding: 18px 20px 7px 20px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(255,155,92,0.22);
+    }
+    .sidebar ul .section-label:first-of-type {
+      border-top: none;
+      margin-top: 0;
+    }
+    .sidebar ul li a {
+      display: block;
+      padding: 9px 20px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.88em;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .sidebar ul li a:hover {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .sidebar ul li a.active {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .main {
+      margin-left: 280px;
+      padding: 40px 50px;
+      flex: 1;
+      max-width: 900px;
+    }
+    .chapter-header { margin-bottom: 30px; }
+    .chapter-header .chapter-label {
+      font-size: 0.8em;
+      color: #ff6b2b;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .chapter-header h1 { color: #c74b00; font-size: 1.8em; margin-bottom: 10px; }
+    .chapter-header p { color: #555; line-height: 1.7; }
+    .scenario-box {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95em;
+      line-height: 1.7;
+      color: #444;
+    }
+    .characters-box {
+      background-color: #f0f4ff;
+      border-left: 4px solid #3a5bd9;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.92em;
+      line-height: 1.8;
+      color: #444;
+    }
+    .characters-box h3 {
+      color: #3a5bd9;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #333;
+      font-size: 1.15em;
+      margin: 36px 0 16px 0;
+      border-bottom: 2px solid #ff6b2b;
+      padding-bottom: 8px;
+    }
+    .storyboard {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 28px 0;
+    }
+    .storyboard h3 {
+      color: #c74b00;
+      font-size: 1.05em;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .storyboard img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .storyboard .tip {
+      font-style: italic;
+      color: #999;
+      font-size: 0.85em;
+      margin: 6px 0 14px 0;
+    }
+    .storyboard .what-it-shows {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      padding: 12px 16px;
+      font-size: 0.92em;
+      line-height: 1.7;
+      color: #444;
+      border-radius: 0 4px 4px 0;
+    }
+    .storyboard .what-it-shows strong { color: #c74b00; }
+    table.concepts {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px 0;
+      font-size: 0.9em;
+    }
+    table.concepts th, table.concepts td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    table.concepts th {
+      background-color: #fff8f0;
+      color: #c74b00;
+      border-bottom: 2px solid #ff6b2b;
+    }
+    table.concepts td.panelref {
+      white-space: nowrap;
+      color: #999;
+    }
+
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 2px solid #eee;
+      gap: 16px;
+    }
+    .chapter-nav a {
+      display: block;
+      padding: 16px 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      transition: all 0.2s;
+      flex: 1;
+    }
+    .chapter-nav a:hover {
+      border-color: #ff6b2b;
+      box-shadow: 0 2px 8px rgba(199,75,0,0.15);
+    }
+    .chapter-nav .prev { text-align: left; }
+    .chapter-nav .next { text-align: right; }
+    .chapter-nav .nav-label {
+      font-size: 0.75em;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .chapter-nav .nav-title {
+      font-weight: bold;
+      color: #c74b00;
+      font-size: 0.95em;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 0.82em;
+      color: #999;
+    }
+    .footer a { color: #c74b00; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://veniltirou.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo">
+      <h2>Oracle CX Storyboard Series</h2>
+    </div>
+    <ul>
+                  <li class="section-label">Getting Started</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        🗺️ Start Here: Site Map</a></li>
+      <li class="section-label">eLearning Videos</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/">
+        🎬 RMA, Loaner &amp; Depot Repair (6 min)</a></li>
+      <li class="section-label">Foundation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/abc-world/">
+        The World of ABC Corporation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-data-management/">
+        Customer Data Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-force-automation-one-day/">
+        A Day in Sales Force Automation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-performance-management/">
+        Sales Performance Management: The Landscape</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-overview/">
+        Incentive Compensation: The Big Picture</a></li>
+      <li class="section-label">Chapters</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/">
+        1. Lead-to-Revenue Overview</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/subscription-management/">
+        2. Subscription Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/incentive-compensation/">
+        3. Incentive Compensation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/commerce-mile-high/">
+        4. Oracle Commerce: Mile High City Bank</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/rma-loaner-repair/">
+        5. Fusion Service: RMA, Loaner &amp; Depot Repair</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/" class="active">
+        6. Fusion Service: Knowledge Articles</a></li>
+      <li class="section-label">Advanced · Subscription Management</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/usage-billing-deep-dive/">
+        S1. Usage Billing: Allowance, Rollover &amp; Overage</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/compound-amendment-deep-dive/">
+        S2. The Compound Mid-Term Amendment</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/renewal-promotion-deep-dive/">
+        S3. The Anniversary Renewal Promotion</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/">
+        S4. Quote-to-Cash Across Oracle Fusion</a></li>
+      <li class="section-label">Advanced · Incentive Compensation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/route66-three-credits/">
+        I1. One Deal, Three Credits: The Route 66 Story</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/payment-not-final/">
+        I2. When the Payment Isn't Final</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/disputes/">
+        I3. When the Rep Says the Number Is Wrong: Disputes</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-three-transactions/">
+        I4. Three Transactions, One Paycheck</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/leila-runway/">
+        I5. Leila's Nine-Month Runway</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-earnings/">
+        I6. From Order to Earnings</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/five-questions-before-payday/">
+        I7. Five Questions Before Payday</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/">
+        I8. When the Cash Arrives</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/interpolated-rate/">
+        I9. Quick Take: Why $5,000 Pays $90</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/one-deal-two-branches/">
+        I10. One Deal, Two Branches</a></li>
+      <li class="section-label">Integrations</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-integrations/">
+        G1. Oracle Integration Cloud</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/friday-debrief/">
+        G2. The Friday Debrief</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/">
+        G3. OIC Under the Hood</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/">
+        G4. The One-Off: Hilltop Replenishment</a></li>
+      <li class="section-label">Reference</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-reference/">
+        Incentive Compensation: Setup &amp; Data Reference</a></li>
+      <li class="section-label">Connect</li>
+      <li><a href="https://www.linkedin.com/in/veniltirou" target="_blank">
+        🔗 LinkedIn Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="chapter-header">
+      <div class="chapter-label">Chapter 6</div>
+      <h1 style="margin:0;">Alex Turns the Fix into Knowledge — Knowledge Articles in Fusion B2B Service</h1>
+      <p>Chapter 5 ended with one line: Alex resolved the service request and
+      wrote a knowledge article. This chapter slows that moment down. It
+      follows one article from the SR it came from, through drafting,
+      publishing, reuse and a second version, to a customer who solves the
+      same kind of problem herself without ever opening a service request.</p>
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#1f7a7a; background-color:#eef8f7;">
+      <strong>By the end of this chapter you can explain:</strong>
+      <ol style="margin:8px 0 0 22px; line-height:1.6;">
+        <li>How a knowledge article starts from a service request, and where AI Assist fits in.</li>
+        <li>What decides who can see an article, and why approval is optional.</li>
+        <li>How versions, links and ratings keep an article useful after it is published.</li>
+      </ol>
+    </div>
+
+    <div class="scenario-box">
+      <strong>Business Scenario:</strong> SR-30417 from Chapter 5 is resolved:
+      Mile High City Bank's vending machine <strong>BV-48213</strong> had a
+      failing condenser fan motor. <strong>Alex</strong>, the ABC service agent
+      who owned the case, has <strong>knowledge authoring</strong> privileges,
+      like every licensed agent at ABC. ABC's knowledge administrator has set
+      up an action that creates an article from an SR, two <strong>user
+      groups</strong> (Agents and Customers), and a <strong>review
+      workflow</strong> that ABC uses only for articles customers can see.
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#3a5bd9; background-color:#f0f4ff;">
+      <strong>A note on accuracy:</strong> These pieces follow Oracle's
+      documentation for Knowledge Management in the Redwood experience:
+      creating an article from a service request with an administrator-defined
+      action, generating a draft with AI from an SR (generally available since
+      update 25D), user groups that control who can see an article, optional
+      approval workflows, version numbers (0.1 for a new draft, 1.0 at first
+      publish), scheduled publish, review and expiration dates, linking articles
+      to SRs, ratings by agents and customers, and knowledge on the Digital
+      Customer Service site. The action name, the user group names, ABC's
+      review policy, the article numbers and the counts are illustration.
+      <strong>Knowledge-Centered Service (KCS)</strong> is a methodology from
+      the Consortium for Service Innovation, not an Oracle feature; Fusion
+      supports its practices.
+    </div>
+
+    <div class="characters-box">
+      <h3>👥 Characters in This Chapter</h3>
+      <p><strong>Alex</strong> — Service Agent, ABC Corporation (from Chapter 5)<br>
+      <strong>Cynthia Michael</strong> — Facilities, Mile High City Bank (from Chapters 4 and 5)<br>
+      Alex's colleagues in ABC's service center (not named)</p>
+    </div>
+
+    <h2>Scene 1 — Search Before You Write <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene01.png" alt="Alex at his desk with SR-30417 resolved on one monitor and a knowledge search for BV-500 cabinet temperature returning no articles on the other" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> SR-30417 is
+      resolved, but Alex isn't finished. Before writing anything, he searches
+      the knowledge base for the symptom: "BV-500 cabinet temperature". Nothing
+      comes back. This is the first habit of Knowledge-Centered Service:
+      <strong>search first</strong>. If an article already existed, the right
+      move would be to link it and improve it, not to write a duplicate.
+      <br><br>
+      Because nothing exists, this issue is new knowledge, and the agent who
+      just solved it is the best person to capture it.</div>
+    </div>
+
+    <h2>Scene 2 — Add Action <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene02.png" alt="Alex typing Add Action in the service request's search box, choosing Create an FAQ from this SR, with a Next Action box offering Create Article" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Alex starts
+      the article from inside the service request. In Service Center he types
+      <strong>Add Action</strong> in the SR's search box and picks
+      <strong>"Create an FAQ from this SR"</strong>, an action ABC's knowledge
+      administrator created. A <strong>Next Action</strong> box appears with a
+      <strong>Create Article</strong> button.
+      <br><br>
+      One detail trips up beginners: when the administrator set up this action,
+      its visibility was "Internal Only". That only means customers never see
+      the <em>action</em>. Who can see the <em>article</em> is decided later,
+      by its user group (Scene 5).</div>
+    </div>
+
+    <h2>Scene 3 — A Draft Full of Case Notes <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene03.png" alt="A new draft article on Alex's monitor, titled after SR-30417 and tagged Copied from SR, full of raw case notes" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Create
+      Article fills a new draft with the content of the service request: its
+      title, the telemetry, the call notes, the order lines. It is a head start,
+      not an article. Case notes tell the story of <em>one</em> customer; an
+      article has to help <em>the next</em> one.
+      <br><br>
+      <strong>The AI alternative:</strong> with generative AI enabled, an author
+      can instead open Knowledge, Authoring, create an FAQ and use
+      <strong>AI Assist</strong> on the SR. It generates a summarized draft from
+      the SR's information. Either way, a person reviews and owns what gets
+      published.</div>
+    </div>
+
+    <h2>Scene 4 — From Notes to Knowledge <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene04.png" alt="Alex rewriting the draft into Problem, Cause and Fix sections, with the customer name Mile High City Bank crossed out" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Alex
+      rewrites the draft into three short parts that any agent can scan in
+      seconds:
+      <br>• <strong>Problem:</strong> cabinet warming, compressor duty 92%
+      <br>• <strong>Cause:</strong> failing condenser fan motor
+      <br>• <strong>Fix:</strong> replace the motor, update the firmware to 4.3
+      <br><br>
+      He also removes what belongs to one customer only: the bank's name, the
+      SR chatter, the order numbers. The article is about the
+      <em>machine model</em> and the <em>symptom</em>, because that is what the
+      next agent will search for.</div>
+    </div>
+
+    <h2>Scene 5 — Put It in the Right Place <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene05.png" alt="The article's settings: Product BV-500, Category Cooling, User group Agents, a Draft Version 0.1 chip, and Alex clicking Create" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> three
+      settings decide how the article will be found and by whom:
+      <br>• <strong>Product: BV-500</strong> — the model, so it is recommended on any BV-500 service request.
+      <br>• <strong>Category: Cooling</strong> — the kind of problem, for browsing and reporting.
+      <br>• <strong>User group: Agents</strong> — only users in this group can see the article. The repair steps are for ABC's people, not customers.
+      <br><br>
+      Then Alex clicks <strong>Create</strong>. That saves the article as a
+      <strong>draft, version 0.1</strong>. Creating is not publishing: nobody
+      else can find it yet.</div>
+    </div>
+
+    <h2>Scene 6 — Published for Agents <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene06.png" alt="Article FAQ-1042 published as version 1.0 for the Agents user group, with views, ratings and linked SRs all at zero and a review date in six months" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Alex clicks
+      <strong>Publish</strong>. The article becomes <strong>FAQ-1042, version
+      1.0</strong>: the first publish always turns the draft into the next whole
+      number. Every agent in the Agents group can now find it.
+      <br><br>
+      Why no approval? In Fusion, approval happens only if an administrator has
+      set up a <strong>workflow</strong>; it is not built into publishing.
+      ABC's policy is that internal articles from licensed agents go straight
+      out. The counters start at zero, and a <strong>review date</strong> six
+      months out makes sure someone checks it is still right.</div>
+    </div>
+
+    <h2>Scene 7 — Three Weeks Later <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene07.png" alt="Three weeks later, Alex works SR-31188 for Front Range Fitness; the Recommended answers panel shows FAQ-1042 and he clicks Link" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> a new
+      service request arrives, SR-31188, from a different customer, Front Range
+      Fitness, with the same symptoms on another BV-500. The SR's knowledge
+      panel shows <strong>Recommended answers</strong>, based on the SR's title,
+      product and category, and FAQ-1042 is at the top.
+      <br><br>
+      Alex clicks <strong>Link</strong> to attach the article to the SR. What
+      took days of diagnosis the first time takes minutes now. Each link is
+      also a signal: Fusion can report which articles are linked to SRs, which
+      is how ABC learns which knowledge is actually solving cases.</div>
+    </div>
+
+    <h2>Scene 8 — Feedback Makes Version 2.0 <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene08.png" alt="A yellow agent feedback card suggesting to check the fan connector, a four-star rating, and a version chip from 1.1 to 2.0 as Alex publishes the update" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> a colleague
+      who used the article rated it four stars and left feedback: <em>"Also
+      check the fan connector. It was loose on our unit."</em> That is the
+      second habit of KCS: <strong>improve the article as you reuse
+      it</strong>.
+      <br><br>
+      Alex edits the published article. While he works, his saved changes are
+      minor versions (1.1), and agents keep seeing version 1.0. When he
+      publishes, the article becomes <strong>version 2.0</strong>. Old
+      versions stay in the history, and any two can be compared.</div>
+    </div>
+
+    <h2>Scene 9 — A Version for Customers <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene09.png" alt="Alex writing a customer article titled Is your BV-500 getting warm? 3 quick checks for the Customers user group, clicking Submit for review, with status In review" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the
+      linked-SR count keeps climbing, and some of those cases turn out to be
+      simple. So Alex writes a second, separate article for customers:
+      <strong>"Is your BV-500 getting warm? 3 quick checks"</strong>. It holds
+      only safe steps a customer can take (keep the area behind the machine
+      clear, close the door firmly, create a service request if it is still
+      warm after two hours), with no internal repair details.
+      <br><br>
+      He sets the user group to <strong>Customers</strong>, and because ABC
+      reviews everything customers can see, he clicks <strong>Submit for
+      review</strong>. The article waits in the review workflow.</div>
+    </div>
+
+    <h2>Scene 10 — Approved <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene10.png" alt="The next morning, Alex reads a notification: FAQ-1057 approved, with the comment Removed internal part number, and scheduled publish Monday 8:00 AM" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the next
+      morning, Alex sees the result: <strong>FAQ-1057 approved</strong>. The
+      reviewer left a comment, "Removed internal part number", a reminder of
+      why customer content is reviewed. Instead of publishing at once, the
+      article has a <strong>scheduled publish</strong> date: Monday at 8:00 AM.
+      <br><br>
+      A workflow can publish the article automatically when it completes, or
+      leave publishing as a separate manual step. Scheduling lets ABC time
+      customer content, for example for when its support desk is fully
+      staffed.</div>
+    </div>
+
+    <h2>Scene 11 — Cynthia Helps Herself <span style="font-weight:400;font-size:0.78em;color:#123a5c;">(Mile High City Bank)</span></h2>
+    <div class="storyboard">
+      <img src="Scene11.png" alt="Cynthia reading the customer article on ABC Customer Support, then pulling cardboard boxes away from the rear vents of vending machine BV-48213" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> a few weeks
+      later, the lounge machine feels a little warm again. Before calling
+      anyone, Cynthia searches ABC's customer support site, which is ABC's
+      <strong>Digital Customer Service</strong> site, and finds FAQ-1057. Check
+      number 1: keep four inches clear behind the machine. Behind it, someone
+      has stacked two boxes against the rear vents. She moves them, the machine
+      cools down, and she rates the article five stars.
+      <br><br>
+      No service request, no technician, no wait. This is what customer-facing
+      knowledge is for: the cheapest service request is the one that never
+      needs to be opened.</div>
+    </div>
+
+    <h2>Scene 12 — Knowledge at Work <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(ABC Corporation)</span></h2>
+    <div class="storyboard">
+      <img src="Scene12.png" alt="Alex looking at a dashboard: FAQ-1042 for Agents at version 2.0 with 9 linked SRs and a 4.7 rating, and FAQ-1057 for Customers at version 1.0 with 212 views and a 4.5 rating" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> two
+      articles, two audiences, two ways to measure them. For the agent article,
+      what matters is <strong>linked SRs</strong> (nine cases solved with it)
+      and its rating. For the customer article, it is <strong>views</strong> and
+      rating: 212 times a customer looked for an answer and found one.
+      <br><br>
+      One resolved service request became knowledge that keeps paying back.
+      And the lifecycle isn't over: review dates, feedback and new versions
+      keep both articles current, or retire them when the BV-500 does.</div>
+    </div>
+
+    <h2>The Lifecycle — From One SR to Knowledge at Work</h2>
+    <div class="storyboard">
+      <img src="Scene13.png" alt="The six-step lifecycle of a knowledge article: capture, draft, optional review, publish, use and rate, improve, with the two articles FAQ-1042 for Agents and FAQ-1057 for Customers" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <table class="concepts">
+        <tr><th>#</th><th>Step</th><th>What happens</th><th>Scenes</th></tr>
+        <tr><td>1</td><td>Capture</td><td>Search first; create the article from the SR (Add Action, or AI Assist)</td><td>1–3</td></tr>
+        <tr><td>2</td><td>Draft</td><td>Problem, cause and fix; product, category and user group; version 0.1</td><td>4–5</td></tr>
+        <tr><td>3</td><td>Review (optional)</td><td>Only when a workflow is set up; ABC reviews customer articles only</td><td>9–10</td></tr>
+        <tr><td>4</td><td>Publish</td><td>Now or scheduled; the first publish is version 1.0</td><td>6, 10</td></tr>
+        <tr><td>5</td><td>Use and rate</td><td>Agents link it to SRs; customers find it on the self-service site; everyone can rate it</td><td>7, 11</td></tr>
+        <tr><td>6</td><td>Improve</td><td>Feedback leads to edits (1.1) and a new published version (2.0); review and expiration dates keep it current</td><td>8, 12</td></tr>
+      </table>
+    </div>
+
+    <h2>Check Yourself</h2>
+    <div class="what-it-shows">
+      <strong>Question:</strong> In Scene 5, Alex set the user group to Agents
+      and clicked <strong>Create</strong>. At that moment, could his colleagues
+      find the article?
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; color:#c74b00; font-weight:bold;">Show the answer</summary>
+        <p style="margin-top:8px;">No. Create saves a <strong>draft</strong>
+        (version 0.1). The user group decides who <em>will</em> see the article,
+        but only once it is <strong>published</strong> (version 1.0, Scene 6).
+        "I created it, why can't anyone find it?" is one of the most common
+        knowledge questions on real projects.</p>
+      </details>
+    </div>
+
+    <h2>Why This Chapter Matters</h2>
+    <div class="what-it-shows">
+      <strong>The takeaway:</strong> a resolved service request holds the most
+      valuable knowledge a service organization has, the proven fix, and it is
+      lost the moment the case is closed, unless someone captures it. Knowledge
+      management in Fusion is how that fix moves from one agent's head to every
+      agent's screen, and then to the customer's own self-service site.
+      <br><br>
+      Three things decide whether it works. <strong>Capture close to the
+      case</strong>, from the SR itself, while the details are fresh.
+      <strong>Control who sees what</strong> with user groups, and use review
+      where the risk is real (customer-facing content), not everywhere.
+      <strong>Keep it alive</strong>: links, ratings, feedback and versions
+      turn a one-time document into knowledge that improves every time it is
+      used.
+    </div>
+
+    <h2>Concepts Covered</h2>
+    <table class="concepts">
+      <tr><th>Concept</th><th>What it means</th><th class="panelref">Scene</th></tr>
+      <tr><td>Knowledge-Centered Service (KCS)</td><td>A methodology, not a product: capture knowledge while solving cases, search before creating, and improve articles as they are reused.</td><td class="panelref">1, 8</td></tr>
+      <tr><td>Knowledge base</td><td>Where articles live in Oracle Fusion Knowledge Management, searchable from service requests and from the customer self-service site.</td><td class="panelref">1, 7, 11</td></tr>
+      <tr><td>Create an article from an SR</td><td>An administrator-defined action (Add Action, then Create Article) that copies the service request's content into a new draft. The agent needs knowledge authoring privileges.</td><td class="panelref">2, 3</td></tr>
+      <tr><td>AI Assist</td><td>Generative AI that drafts an article from a service request or a source document. The author reviews and edits the draft before creating it.</td><td class="panelref">3</td></tr>
+      <tr><td>Content type</td><td>The template an article follows, such as FAQ.</td><td class="panelref">2</td></tr>
+      <tr><td>Product and category</td><td>Tags that drive recommendations on service requests and make articles easy to browse and report on.</td><td class="panelref">5, 7</td></tr>
+      <tr><td>User group</td><td>Controls who can see an article. Users assigned to a group can access its content.</td><td class="panelref">5, 9</td></tr>
+      <tr><td>Versions</td><td>A new article saves as 0.1, 0.2 and so on; the first publish makes it 1.0; later edits are 1.1, 1.2 until the next publish makes 2.0.</td><td class="panelref">5, 6, 8</td></tr>
+      <tr><td>Approval workflow</td><td>Optional review steps an administrator sets up. It can publish automatically when complete or leave publishing manual.</td><td class="panelref">9, 10</td></tr>
+      <tr><td>Scheduled publish, review and expiration</td><td>Dates that publish an article later, prompt a review, or retire it.</td><td class="panelref">6, 10</td></tr>
+      <tr><td>Linking articles to SRs</td><td>Attaching the article that solved a case to the service request, which helps future agents and feeds reporting.</td><td class="panelref">7</td></tr>
+      <tr><td>Ratings and feedback</td><td>Agents and customers rate articles; feedback tells the author what to improve.</td><td class="panelref">8, 11, 12</td></tr>
+      <tr><td>Digital Customer Service</td><td>The customer self-service site, where customers search the knowledge their user group can see.</td><td class="panelref">11</td></tr>
+    </table>
+
+    <p class="tip" style="margin-top:20px;">Sources: Oracle documentation —
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faruk/create-an-article-from-a-service-request.html" target="_blank">Create an Article from a Service Request</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/farik/create-knowledge-articles-from-service-requests.html" target="_blank">Configure Knowledge Article Creation from Service Request</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faruk/generate-a-knowledge-article-from-a-service-request-using-ai.html" target="_blank">Generate a Knowledge Article from a Service Request Using AI</a>,
+      <a href="https://docs.oracle.com/cd/E75749_01/trans/G42175-01/25D-b2b-km-wn-f40233.htm" target="_blank">Knowledge Management Gen AI Features General Availability (25D)</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/farik/knowledge-users-and-roles.html" target="_blank">Knowledge Users and Roles</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faruk/article-versions-rw.html" target="_blank">Overview of Article Versions</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/fafqa/why-can-t-i-start-a-workflow.html" target="_blank">Knowledge workflows</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faeuk/add-knowledge-to-service-requests.html" target="_blank">Add Knowledge to Service Requests</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faruk/article-ratings-rw.html" target="_blank">View Article Ratings</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/faids/overview-of-digital-customer-service.html" target="_blank">Digital Customer Service</a>.
+      KCS: <a href="https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/040/010/030" target="_blank">KCS v6 Practices Guide</a> (Consortium for Service Innovation).
+      Illustrative representation — not an actual product screenshot.</p>
+
+    <!-- PREV / NEXT NAVIGATION -->
+    <div class="chapter-nav">
+      <a class="prev"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/rma-loaner-repair/">
+        <div class="nav-label">← Previous chapter</div>
+        <div class="nav-title">Chapter 5: Fusion Service: RMA, Loaner &amp; Depot Repair</div>
+      </a>
+      <a class="next"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        <div class="nav-label">Explore more →</div>
+        <div class="nav-title">Site Map: all chapters and tracks</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>Created by <a href="https://www.linkedin.com/in/veniltirou"
+         target="_blank">Venil Tirou</a> — Oracle CX Functional Consultant</p>
+      <p style="margin-top:6px;">© 2026 Venil Tirou. All rights reserved.
+      This is an independently created educational resource.
+      Not affiliated with or endorsed by Oracle Corporation.</p>
+    </div>
+
+  </main>
+  <script src="https://veniltirou.github.io/lead-to-revenue-storyboard/assets/sidebar.js" defer></script>
+</body>
+</html>
