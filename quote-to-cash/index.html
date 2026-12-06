@@ -217,7 +217,7 @@
     <div class="panel">
       <h3><span class="num">5</span>The Technician Installs the Unit <span class="apptag">Oracle Field Service</span></h3>
       <img src="Q2C_Scene05.png" alt="A field technician installs a beverage vending unit in XYZ's kitchen, work order in hand, as James looks on." />
-      <p class="shows"><strong>What this shows:</strong> The same order also creates a Field Service work order, so a technician installs the units on site at XYZ. The key point: this install is driven by the <em>order</em> — not by a support call. The moment fulfillment lands, the work order dispatches.</p>
+      <p class="shows"><strong>What this shows:</strong> Once the units ship, an install work order is created in Fusion Service, typically by an integration that listens for the order's fulfillment. That work order sends an activity to Oracle Field Service, where it is scheduled and dispatched, and a technician installs the units on site at XYZ. The key point: this install is triggered by the <em>order's fulfillment</em>, not by a support call. Order Management doesn't create the work order itself; the integration connects the two.</p>
     </div>
 
     <div class="panel">
@@ -267,7 +267,7 @@
       <tr><td>Upstream vs. downstream</td><td>Which applications feed the subscription (CPQ, Order Management) and which it feeds (AR, Revenue, Service).</td><td class="panelref">1–3</td></tr>
       <tr><td>Orchestration hub</td><td>Order Management fans one order out to many applications in parallel.</td><td class="panelref">2</td></tr>
       <tr><td>Covered asset</td><td>Each Installed Base asset record links to the subscription, defining what's under coverage.</td><td class="panelref">4</td></tr>
-      <tr><td>Order-driven install</td><td>The install work order comes from fulfillment of the order — not from a support call.</td><td class="panelref">5</td></tr>
+      <tr><td>Order-driven install</td><td>Order fulfillment triggers an install work order in Fusion Service (through an integration), which dispatches through Field Service, not a support call.</td><td class="panelref">5</td></tr>
       <tr><td>Cash vs. recognition</td><td>Receivables bills the cash; Revenue Management recognizes the value over the term.</td><td class="panelref">6–7</td></tr>
       <tr><td>Entitlement check</td><td>Fusion Service verifies subscription coverage before dispatching a technician.</td><td class="panelref">8</td></tr>
       <tr><td>Service loop closure</td><td>The same ticket is opened, verified, resolved and closed — the loop completes.</td><td class="panelref">8–9</td></tr>
