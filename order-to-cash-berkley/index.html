@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 7: One Machine, Order to Cash — Berkley Automobiles | Oracle CX Storyboard Series</title>
+  <meta name="description" content="James's 24-month vending deal with Berkley Automobiles, followed through Oracle Fusion: Order Management orchestration, pause and jeopardy, asset and install, two billing sources in Receivables, and why recognized revenue isn't the cash.">
+  <meta name="author" content="Venil Tirou">
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Oracle CX Storyboard Series">
+  <meta property="og:title" content="One Machine, Order to Cash — Berkley Automobiles">
+  <meta property="og:description" content="James's 24-month vending deal with Berkley Automobiles, followed through Oracle Fusion: Order Management orchestration, pause and jeopardy, asset and install, two billing sources in Receivables, and why recognized revenue isn't the cash.">
+  <meta property="og:url" content="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/">
+  <meta property="og:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/Scene18.png">
+  <meta property="og:image:alt" content="Follow the money: billed $700, collected $700, recognized $929 for SO-40712">
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Machine, Order to Cash — Berkley Automobiles">
+  <meta name="twitter:description" content="James's 24-month vending deal with Berkley Automobiles, followed through Oracle Fusion: Order Management orchestration, pause and jeopardy, asset and install, two billing sources in Receivables, and why recognized revenue isn't the cash.">
+  <meta name="twitter:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/Scene18.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: #1a1a2e;
+      color: #ccc;
+      padding: 30px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar .logo {
+      padding: 0 20px 24px 20px;
+      border-bottom: 1px solid #333;
+      margin-bottom: 20px;
+    }
+    .sidebar .logo h2 { color: #ff6b2b; font-size: 1em; line-height: 1.5; }
+    .sidebar .logo p { color: #888; font-size: 0.78em; margin-top: 6px; }
+    .sidebar ul { list-style: none; }
+    .sidebar ul .section-label {
+      color: #ff9a5c;
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      padding: 18px 20px 7px 20px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(255,155,92,0.22);
+    }
+    .sidebar ul .section-label:first-of-type {
+      border-top: none;
+      margin-top: 0;
+    }
+    .sidebar ul li a {
+      display: block;
+      padding: 9px 20px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.88em;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .sidebar ul li a:hover {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .sidebar ul li a.active {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .main {
+      margin-left: 280px;
+      padding: 40px 50px;
+      flex: 1;
+      max-width: 900px;
+    }
+    .chapter-header { margin-bottom: 30px; }
+    .chapter-header .chapter-label {
+      font-size: 0.8em;
+      color: #ff6b2b;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .chapter-header h1 { color: #c74b00; font-size: 1.8em; margin-bottom: 10px; }
+    .chapter-header p { color: #555; line-height: 1.7; }
+    .scenario-box {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95em;
+      line-height: 1.7;
+      color: #444;
+    }
+    .characters-box {
+      background-color: #f0f4ff;
+      border-left: 4px solid #3a5bd9;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.92em;
+      line-height: 1.8;
+      color: #444;
+    }
+    .characters-box h3 {
+      color: #3a5bd9;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #333;
+      font-size: 1.15em;
+      margin: 36px 0 16px 0;
+      border-bottom: 2px solid #ff6b2b;
+      padding-bottom: 8px;
+    }
+    .storyboard {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 28px 0;
+    }
+    .storyboard h3 {
+      color: #c74b00;
+      font-size: 1.05em;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .storyboard img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .storyboard .tip {
+      font-style: italic;
+      color: #999;
+      font-size: 0.85em;
+      margin: 6px 0 14px 0;
+    }
+    .storyboard .what-it-shows {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      padding: 12px 16px;
+      font-size: 0.92em;
+      line-height: 1.7;
+      color: #444;
+      border-radius: 0 4px 4px 0;
+    }
+    .storyboard .what-it-shows strong { color: #c74b00; }
+    table.concepts {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px 0;
+      font-size: 0.9em;
+    }
+    table.concepts th, table.concepts td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    table.concepts th {
+      background-color: #fff8f0;
+      color: #c74b00;
+      border-bottom: 2px solid #ff6b2b;
+    }
+    table.concepts td.panelref {
+      white-space: nowrap;
+      color: #999;
+    }
+
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 2px solid #eee;
+      gap: 16px;
+    }
+    .chapter-nav a {
+      display: block;
+      padding: 16px 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      transition: all 0.2s;
+      flex: 1;
+    }
+    .chapter-nav a:hover {
+      border-color: #ff6b2b;
+      box-shadow: 0 2px 8px rgba(199,75,0,0.15);
+    }
+    .chapter-nav .prev { text-align: left; }
+    .chapter-nav .next { text-align: right; }
+    .chapter-nav .nav-label {
+      font-size: 0.75em;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .chapter-nav .nav-title {
+      font-weight: bold;
+      color: #c74b00;
+      font-size: 0.95em;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 0.82em;
+      color: #999;
+    }
+    .footer a { color: #c74b00; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://veniltirou.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo">
+      <h2>Oracle CX Storyboard Series</h2>
+    </div>
+    <ul>
+                  <li class="section-label">Getting Started</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        🗺️ Start Here: Site Map</a></li>
+      <li class="section-label">eLearning Videos</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/">
+        🎬 RMA, Loaner &amp; Depot Repair (6 min)</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/#knowledge-articles">
+        🎬 Knowledge Articles (6 min)</a></li>
+      <li class="section-label">Foundation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/abc-world/">
+        The World of ABC Corporation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-data-management/">
+        Customer Data Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-force-automation-one-day/">
+        A Day in Sales Force Automation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-performance-management/">
+        Sales Performance Management: The Landscape</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-overview/">
+        Incentive Compensation: The Big Picture</a></li>
+      <li class="section-label">Chapters</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/">
+        1. Lead-to-Revenue Overview</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/subscription-management/">
+        2. Subscription Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/incentive-compensation/">
+        3. Incentive Compensation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/commerce-mile-high/">
+        4. Oracle Commerce: Mile High City Bank</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/rma-loaner-repair/">
+        5. Fusion Service: RMA, Loaner &amp; Depot Repair</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/">
+        6. Fusion Service: Knowledge Articles</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/" class="active">
+        7. Order to Cash: Berkley Automobiles</a></li>
+      <li class="section-label">Advanced · Subscription Management</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/usage-billing-deep-dive/">
+        S1. Usage Billing: Allowance, Rollover &amp; Overage</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/compound-amendment-deep-dive/">
+        S2. The Compound Mid-Term Amendment</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/renewal-promotion-deep-dive/">
+        S3. The Anniversary Renewal Promotion</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/">
+        S4. Quote-to-Cash Across Oracle Fusion</a></li>
+      <li class="section-label">Advanced · Incentive Compensation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/route66-three-credits/">
+        I1. One Deal, Three Credits: The Route 66 Story</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/payment-not-final/">
+        I2. When the Payment Isn't Final</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/disputes/">
+        I3. When the Rep Says the Number Is Wrong: Disputes</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-three-transactions/">
+        I4. Three Transactions, One Paycheck</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/leila-runway/">
+        I5. Leila's Nine-Month Runway</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-earnings/">
+        I6. From Order to Earnings</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/five-questions-before-payday/">
+        I7. Five Questions Before Payday</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/">
+        I8. When the Cash Arrives</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/interpolated-rate/">
+        I9. Quick Take: Why $5,000 Pays $90</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/one-deal-two-branches/">
+        I10. One Deal, Two Branches</a></li>
+      <li class="section-label">Integrations</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-integrations/">
+        G1. Oracle Integration Cloud</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/friday-debrief/">
+        G2. The Friday Debrief</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/">
+        G3. OIC Under the Hood</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/">
+        G4. The One-Off: Hilltop Replenishment</a></li>
+      <li class="section-label">Reference</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-reference/">
+        Incentive Compensation: Setup &amp; Data Reference</a></li>
+      <li class="section-label">Connect</li>
+      <li><a href="https://www.linkedin.com/in/veniltirou" target="_blank">
+        🔗 LinkedIn Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="chapter-header">
+      <div class="chapter-label">Chapter 7</div>
+      <h1 style="margin:0;">One Machine, Order to Cash — Berkley Automobiles</h1>
+      <p>James wins a 24-month vending deal with a car dealership. This chapter
+      follows that one order through Oracle Fusion: how Order Management
+      orchestrates the fulfillment, how the machine becomes an asset and gets
+      installed, how two invoices reach Receivables by two different roads, and
+      why the revenue Revenue Management recognizes is not the cash that came
+      in.</p>
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#1f7a7a; background-color:#eef8f7;">
+      <strong>By the end of this chapter you can explain:</strong>
+      <ol style="margin:8px 0 0 22px; line-height:1.6;">
+        <li>How Order Management gives each order line its own orchestration process, plans its dates, pauses it and flags it when it is late.</li>
+        <li>Why one order produces two invoices in Receivables, from two different applications.</li>
+        <li>Why billed, collected and recognized are three different numbers, and how a discount moves revenue between promises.</li>
+      </ol>
+    </div>
+
+    <div class="scenario-box">
+      <strong>Business Scenario:</strong> <strong>Berkley Automobiles</strong>,
+      a car dealership in Berkley, Colorado, wants drinks for customers who wait
+      in its lounge. <strong>James</strong> sells it ABC's vending solution:
+      the <strong>BV-500</strong> machine at no charge (ABC keeps ownership), a
+      <strong>24-month subscription at $450 a month</strong> with Gold coverage,
+      and a one-time <strong>installation and wiring fee of $250</strong>,
+      discounted from its usual $500 to win the deal. The order is
+      <strong>SO-40712</strong>, booked January 5.
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#3a5bd9; background-color:#f0f4ff;">
+      <strong>A note on accuracy:</strong> These pieces follow Oracle's
+      documentation for Order Management (process assignment rules,
+      orchestration planning, pause tasks, jeopardy), the Order Management and
+      Subscription Management integrations with Receivables and Revenue
+      Management, and Revenue Management's contract identification, standalone
+      selling price allocation and contract asset accounting. Two points are
+      easy to get wrong:
+      <br>• <strong>Order Management doesn't create the Field Service work
+      order itself.</strong> In this story an <strong>integration</strong>
+      creates the install work order in Fusion Service when the machine
+      ships, and Fusion Service sends the job to Oracle Field Service (Scene 9).
+      <br>• <strong>Whether the installation is a separate performance
+      obligation is an accounting judgment</strong>, made by ABC's accountants
+      and configured in Revenue Management, not something the software decides.
+      <br>The process names, dates, step plan and all numbers are illustration.
+    </div>
+
+    <div class="characters-box">
+      <h3>👥 Characters in This Chapter</h3>
+      <p><strong>James</strong> — Senior Sales Rep, ABC Corporation<br>
+      ABC's order coordinator, service coordinator, field technician,
+      receivables specialist and revenue accountant (not named)<br>
+      Berkley Automobiles' staff and customers (not named)</p>
+    </div>
+
+    <p class="tip">The small strip in the top-left corner of Scenes 3–11 shows
+    where the order is: <strong>Plan → Ship → Asset → Install →
+    Subscribe</strong>.</p>
+
+    <h2>Part 1 — Order and Fulfillment</h2>
+
+    <h2>Scene 1 — James Wins the Deal <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(CX Sales)</span></h2>
+    <div class="storyboard">
+      <img src="Scene01.png" alt="James celebrating at his desk; the monitor shows the Berkley Automobiles opportunity marked Won for a 24-month vending solution" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> James's
+      opportunity with Berkley Automobiles is <strong>Won</strong>. The
+      dealership doesn't buy a vending machine. It buys a
+      <strong>service</strong>: a machine on site, kept stocked and covered for
+      24 months. That one sentence decides almost everything that follows,
+      because the order now has to deliver a physical thing, start a
+      subscription, and bill two different kinds of charge.</div>
+    </div>
+
+    <h2>Scene 2 — One Order, Three Lines <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene02.png" alt="Sales order SO-40712 for Berkley Automobiles, booked January 5, with three lines: BV-500 vending machine $0, vending subscription 24 months $450 a month, installation and wiring fee $250" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the sale
+      becomes sales order <strong>SO-40712</strong> with three lines:
+      <br>• <strong>BV-500 vending machine, $0</strong>: a physical item that
+      has to ship. It costs Berkley nothing because ABC keeps ownership.
+      <br>• <strong>Vending subscription, 24 months, $450/month</strong>: a
+      subscription item that will become a subscription in Subscription
+      Management.
+      <br>• <strong>Installation and wiring fee, $250</strong>: a one-time
+      charge, discounted from $500.
+      <br><br>
+      Three lines, three very different kinds of work. That's why Order
+      Management doesn't treat the order as one thing.</div>
+    </div>
+
+    <h2>Scene 3 — Each Line Gets Its Own Process <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene03.png" alt="The order coordinator at a Process assignment screen: Machine to Ship and create asset, Subscription to Wait then start subscription, Install fee to Bill one-time fee" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> when the
+      order is submitted, Order Management runs ABC's <strong>process
+      assignment rules</strong>. They look at each line (the item, its type,
+      other attributes) and assign it an <strong>orchestration
+      process</strong>: the list of steps that line must go through.
+      <br>• The machine: <strong>ship, then create the asset</strong>.
+      <br>• The subscription: <strong>wait for the install, then start the
+      subscription</strong>.
+      <br>• The installation fee: <strong>bill the one-time charge</strong>.
+      <br><br>
+      An orchestration process is a recipe an administrator defines once.
+      ABC's names here are illustration; the idea that every line follows its
+      own process is how Order Management works.</div>
+    </div>
+
+    <h2>Scene 4 — The Order Plans Its Dates <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene04.png" alt="A Gantt chart titled SO-40712 Planned dates: Reserve Jan 5, Ship Jan 7, Create asset Jan 7, Install Jan 10, Start subscription Jan 10" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> each step
+      in a process has a <strong>lead time</strong>: how long it usually takes.
+      With orchestration planning turned on, Order Management chains the steps
+      and their lead times into <strong>planned dates</strong>, shown as a
+      Gantt chart: reserve Jan 5, ship Jan 7, create the asset Jan 7, install
+      Jan 10, start the subscription Jan 10.
+      <br><br>
+      The plan is what lets anyone answer the customer's question, "when will
+      it be running?", before anything has happened. The hourglass on the ship
+      bar is that step's lead time.</div>
+    </div>
+
+    <h2>Scene 5 — The Subscription Line Waits <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene05.png" alt="Line 2 Vending subscription with a Paused chip and an amber pause icon, waiting for install confirmed, connected to an Install checkbox that is still empty" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> ABC
+      doesn't want to charge a subscription for a machine that isn't running
+      yet. So the subscription line's process starts with a <strong>pause
+      step</strong>: it stops and waits until a condition is met, here "install
+      confirmed".
+      <br><br>
+      A pause can wait for a date, for something to finish, or for an event
+      outside Order Management. Because the install happens in another
+      application, the pause is released from outside, typically by a web
+      service call from an integration (Scene 11). A pause isn't a
+      <strong>hold</strong>: nothing is wrong with the line, it is simply
+      waiting its turn.</div>
+    </div>
+
+    <h2>Scene 6 — A Day Late <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene06.png" alt="The Gantt chart marked In jeopardy: Ship moved from Jan 7 to Jan 8 and Install from Jan 10 to Jan 11, with a phone message Carrier delay: pickup tomorrow" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the
+      carrier can't pick up until tomorrow, so the ship step slips from Jan 7
+      to Jan 8. Order Management <strong>replans</strong>: every step after it
+      moves too, and the install is now Jan 11.
+      <br><br>
+      Each time it plans or replans, Order Management also calculates a
+      <strong>jeopardy score</strong> and maps it to a <strong>jeopardy
+      priority</strong> of Low, Medium or High, based on how far a task has
+      slipped against the thresholds ABC set. That is what turned the order
+      amber: the coordinator sees the risk on her screen before the customer
+      notices, and can tell Berkley about the new date in advance.</div>
+    </div>
+
+    <h2>Scene 7 — The Machine Ships <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Shipping)</span></h2>
+    <div class="storyboard">
+      <img src="Scene07.png" alt="Warehouse staff roll the wrapped vending machine up a ramp into a navy truck; the label reads Ship to Berkley Automobiles, Berkley, CO, Serial BV-51108, Jan 8" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> on Jan 8
+      the machine leaves ABC's warehouse. The ship step sends a shipment
+      request to shipping, and the step completes when shipping confirms. The
+      label carries the detail that matters for everything downstream: the
+      <strong>serial number, BV-51108</strong>. From here on, this exact
+      machine can be tracked, serviced and covered.</div>
+    </div>
+
+    <h2>Scene 8 — The Asset Is Born <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Installed Base)</span></h2>
+    <div class="storyboard">
+      <img src="Scene08.png" alt="Asset BV-51108 record: customer Berkley Automobiles, location Berkley CO, chip Created at shipment, with the truck driving away outside" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the next
+      step in the machine's process creates an <strong>asset</strong> for
+      BV-51108 in the installed base, at shipment: customer Berkley
+      Automobiles, location Berkley, CO.
+      <br><br>
+      The asset is what links the physical machine to everything else: the
+      subscription's coverage (Scene 11), any future service request, and the
+      technician's visit. Without it, "which machine is covered at which
+      customer?" has no answer.</div>
+    </div>
+
+    <h2>Scene 9 — A Work Order for the Technician <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Fusion Service → Field Service)</span></h2>
+    <div class="storyboard">
+      <img src="Scene09.png" alt="Left: a service coordinator sees work order WO-8823, Install BV-51108 for Berkley Automobiles, created from shipment of SO-40712 by an integration. Right: the field technician's tablet shows New activity: Install, Jan 11, 9:00 AM" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the
+      shipment triggers an <strong>integration</strong> (the plug icon) that
+      creates install <strong>work order WO-8823</strong> in Fusion Service.
+      The work order sends an <strong>activity</strong> to Oracle Field
+      Service, which schedules and dispatches a technician: Jan 11, 9:00 AM.
+      <br><br>
+      This is the step most often drawn wrong. Order Management doesn't create
+      the work order directly; the integration connects the order's progress
+      to the service applications.</div>
+    </div>
+
+    <h2>Scene 10 — Installed at Berkley Automobiles <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Field Service)</span></h2>
+    <div class="storyboard">
+      <img src="Scene10.png" alt="The technician plugs in vending machine BV-51108 in the dealership lounge; her tablet shows Install complete, Jan 11" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> on Jan 11
+      the technician installs and wires the machine in the customer lounge and
+      completes the activity on her tablet. Completing it updates the work
+      order, and that completion is the <strong>install confirmed</strong>
+      signal the paused subscription line has been waiting for.</div>
+    </div>
+
+    <h2>Part 2 — Billing, Cash and Revenue</h2>
+
+    <h2>Scene 11 — The Pause Lifts, the Subscription Starts <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Order Management → Subscription Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene11.png" alt="Line 2 Vending subscription resumed, install confirmed, next to subscription SUB-2291 Active, start Jan 11, 24 months, $450 per month, Gold coverage, Asset BV-51108; James holds a coffee mug" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> the
+      install confirmation releases the pause, and the subscription line's
+      process moves on. Subscription Management creates
+      <strong>SUB-2291</strong>: active from Jan 11 for 24 months at $450 a
+      month, with Gold coverage on <strong>asset BV-51108</strong>.
+      <br><br>
+      Because the subscription waited for the install, its start date, its
+      first bill and its revenue all begin on the day the machine actually
+      started working, not on the day the order was booked.</div>
+    </div>
+
+    <h2>Scene 12 — Two Roads to Receivables <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Receivables)</span></h2>
+    <div class="storyboard">
+      <img src="Scene12.png" alt="A diagram: Sales order SO-40712 sends the $250 installation fee to Receivables; Subscription SUB-2291 sends $450 for month 1 to Receivables" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> one
+      order, two billing sources.
+      <br>• The <strong>$250 installation fee</strong> is a one-time charge on
+      the order, so Order Management's invoice step sends it to Receivables.
+      <br>• The <strong>$450 monthly charge</strong> belongs to the
+      subscription, so Subscription Management bills it: its billing process
+      sends the charge to Receivables, and Receivables' AutoInvoice import
+      creates the invoice.
+      <br><br>
+      Knowing which application owns which charge is the first question to
+      ask when a customer says "I wasn't billed" or "I was billed twice".</div>
+    </div>
+
+    <h2>Scene 13 — Two Invoices <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Receivables)</span></h2>
+    <div class="storyboard">
+      <img src="Scene13.png" alt="Two invoices for Berkley Automobiles: $450 from the subscription for month 1 and $250 from the sales order for installation, both Net 30, due February 10" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Berkley
+      receives two invoices dated Jan 11: <strong>$450</strong> for the first
+      month of the subscription and <strong>$250</strong> for the
+      installation. Both have <strong>Net 30</strong> payment terms, so both
+      are due <strong>Feb 10</strong>. Each invoice keeps a reference to where
+      it came from, which is how the receivables specialist can trace any line
+      back to the subscription or the order.</div>
+    </div>
+
+    <h2>Scene 14 — The Cash Arrives <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Receivables)</span></h2>
+    <div class="storyboard">
+      <img src="Scene14.png" alt="Receipt of $700 by ACH on February 2, applied $450 plus $250, balance due $0, with a February calendar on the wall" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> on Feb 2,
+      eight days early, Berkley pays <strong>$700 by ACH</strong>. Receivables
+      records the <strong>receipt</strong> and <strong>applies</strong> it to
+      both invoices. The balance due is $0.
+      <br><br>
+      Here is the trap: it is tempting to call this "$700 of revenue". It
+      isn't. Cash tells you the customer paid. When revenue is earned is a
+      different question, and a different application answers it.</div>
+    </div>
+
+    <h2>Scene 15 — What Is Each Promise Worth? <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Revenue Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene15.png" alt="Contract for Berkley Automobiles, $11,050: installation price charged $250, revenue allocated $489 with an up arrow; subscription price charged $10,800, revenue allocated $10,561" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> when the
+      order was submitted, Order Management sent its lines to
+      <strong>Revenue Management</strong>; when the subscription was created,
+      Subscription Management sent its revenue lines for the same accounting
+      contract. Revenue Management sees one contract worth
+      <strong>$11,050</strong> ($250 + 24 × $450) with two promises:
+      install the machine, and provide the service for 24 months.
+      <br><br>
+      Under ASC 606 and IFRS 15, the price is shared between the promises in
+      proportion to their <strong>standalone selling prices</strong>, what
+      each would sell for on its own: $500 for the installation and $10,800
+      for the subscription, $11,300 in total.
+      <br>• Installation: $11,050 × 500 ÷ 11,300 = <strong>$489</strong>
+      <br>• Subscription: $11,050 × 10,800 ÷ 11,300 = <strong>$10,561</strong>
+      <br><br>
+      The $250 discount is spread across both promises instead of all landing
+      on the installation, so the install earns more revenue than it billed.</div>
+    </div>
+
+    <h2>Scene 16 — Revenue Takes Its Own Time <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Revenue Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene16.png" alt="Revenue for Berkley Automobiles: an installation bar of $489 on January 11, and 24 monthly bars of $440 with only month 1 filled; a sticky note says Cash is not revenue" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> each
+      promise is recognized when it is kept.
+      <br>• The <strong>installation</strong> is done on Jan 11, so its
+      <strong>$489</strong> is recognized then, at a point in time.
+      <br>• The <strong>subscription</strong> is delivered over time:
+      $10,561 ÷ 24 ≈ <strong>$440 a month</strong>.
+      <br><br>
+      So the bars don't match the invoices. Berkley is billed $450 a month;
+      ABC recognizes about $440. Neither number is wrong. They answer two
+      different questions: what the customer owes, and what ABC has
+      earned.</div>
+    </div>
+
+    <h2>Scene 17 — Month Two and Beyond <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Berkley Automobiles)</span></h2>
+    <div class="storyboard">
+      <img src="Scene17.png" alt="The busy dealership lounge: customers pick drinks from the machine while James and the dealership manager watch; a card reads Next invoice Feb 11, $450, 23 months to go" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> a busy
+      afternoon in the lounge, and the cycle starts again. On Feb 11 the
+      subscription bills month 2, Receivables collects it, and Revenue
+      Management recognizes another month. Twenty-three months to go.
+      <br><br>
+      The order itself is done. What keeps going is the subscription, the
+      asset that service will rely on, and the revenue schedule.</div>
+    </div>
+
+    <h2>Follow the Money — The First Month</h2>
+    <div class="storyboard">
+      <img src="Scene18.png" alt="A summary card: timeline from Jan 5 to Feb 11; Billed $700, Collected $700, Recognized $929; the $239 discount gap is a contract asset that shrinks about $10 a month to zero" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <table class="concepts">
+        <tr><th>Question</th><th>Answer after month 1</th><th>Who keeps it</th></tr>
+        <tr><td>What did we bill?</td><td>$700 ($250 installation + $450 month 1)</td><td>Receivables</td></tr>
+        <tr><td>What did we collect?</td><td>$700, on Feb 2</td><td>Receivables</td></tr>
+        <tr><td>What did we earn?</td><td>$929 ($489 installation + $440 month 1)</td><td>Revenue Management</td></tr>
+        <tr><td>Why the difference?</td><td>$229 earned but not yet billed: a <strong>contract asset</strong>. It started at $239 at install and shrinks about $10 a month, reaching $0 in month 24, when $11,050 billed = $11,050 recognized.</td><td>Revenue Management</td></tr>
+      </table>
+    </div>
+
+    <h2>Check Yourself</h2>
+    <div class="what-it-shows">
+      <strong>Question:</strong> If the installation had been charged at its
+      full $500, how much revenue would the installation earn, and would there
+      be a contract asset?
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; color:#c74b00; font-weight:bold;">Show the answer</summary>
+        <p style="margin-top:8px;">The contract would be worth $11,300, exactly
+        the total of the standalone selling prices, so nothing needs
+        re-allocating: the installation earns <strong>$500</strong> and the
+        subscription <strong>$450 a month</strong>, the same as billed. No
+        discount to spread, no gap, <strong>no contract asset</strong>. The
+        discount is what made billed and earned drift apart.</p>
+      </details>
+    </div>
+
+    <h2>Why This Chapter Matters</h2>
+    <div class="what-it-shows">
+      <strong>The takeaway:</strong> order to cash is not one application. It
+      is a relay. Order Management runs the race: it splits the order into
+      lines, gives each its own process, plans the dates, waits when it must and
+      warns when it is late. Each handoff, to shipping, the installed base,
+      the service applications, Subscription Management and Receivables, is a
+      step in that relay.
+      <br><br>
+      And the finish line has three tapes, not one. <strong>Receivables</strong>
+      knows what was billed and what was paid. <strong>Revenue
+      Management</strong> knows what was earned. A consultant who can explain
+      why those numbers differ, as in Scene 18, can answer the questions
+      finance actually asks.
+    </div>
+
+    <h2>Concepts Covered</h2>
+    <table class="concepts">
+      <tr><th>Concept</th><th>What it means</th><th class="panelref">Scene</th></tr>
+      <tr><td>Orchestration process</td><td>The steps Order Management runs to fulfill an order line, such as reserve, ship, create asset, pause or invoice.</td><td class="panelref">3</td></tr>
+      <tr><td>Process assignment rule</td><td>A rule that assigns an orchestration process to each fulfillment line, based on the line's attributes.</td><td class="panelref">3</td></tr>
+      <tr><td>Orchestration planning</td><td>Uses each step's lead time to plan dates for every step and the whole process, shown as a Gantt chart.</td><td class="panelref">4</td></tr>
+      <tr><td>Pause task</td><td>A step that waits for a date, a dependency or an outside event before the process continues. Not the same as a hold.</td><td class="panelref">5, 11</td></tr>
+      <tr><td>Jeopardy</td><td>A score and priority (Low, Medium, High) that show how far a delayed task puts the order at risk, recalculated on every plan or replan.</td><td class="panelref">6</td></tr>
+      <tr><td>Asset (installed base)</td><td>The record of the specific machine at the customer's site, created at shipment, that coverage and service refer to.</td><td class="panelref">8, 11</td></tr>
+      <tr><td>Work order and activity</td><td>The install job in Fusion Service, sent to Oracle Field Service as an activity for scheduling and dispatch, here created by an integration.</td><td class="panelref">9, 10</td></tr>
+      <tr><td>Subscription</td><td>The 24-month service in Subscription Management, with its own billing schedule and coverage on the asset.</td><td class="panelref">11</td></tr>
+      <tr><td>Two billing sources</td><td>One-time order charges are invoiced from Order Management; recurring charges from Subscription Management. Both arrive in Receivables through AutoInvoice.</td><td class="panelref">12, 13</td></tr>
+      <tr><td>Receipt and application</td><td>Recording the customer's payment and matching it to open invoices.</td><td class="panelref">14</td></tr>
+      <tr><td>Contract identification</td><td>Revenue Management groups the lines from the order and the subscription into one accounting contract.</td><td class="panelref">15</td></tr>
+      <tr><td>Standalone selling price (SSP)</td><td>What each promise would sell for on its own; the basis for sharing the contract price between promises.</td><td class="panelref">15</td></tr>
+      <tr><td>Point in time vs over time</td><td>The installation is recognized when done; the subscription is recognized month by month.</td><td class="panelref">16</td></tr>
+      <tr><td>Contract asset</td><td>Revenue earned but not yet billed. Billing events reduce it.</td><td class="panelref">18</td></tr>
+    </table>
+
+    <p class="tip" style="margin-top:20px;">Sources: Oracle documentation —
+      <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faiom/assign-orchestration-processes.html" target="_blank">Assign Orchestration Processes</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faiom/overview-of-pausing-orchestration-processes.html" target="_blank">Overview of Pausing Orchestration Processes</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/fauom/resume-paused-sales-orders.html" target="_blank">Resume Paused Sales Orders</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/fauom/jeopardy-score.html" target="_blank">Jeopardy Score</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faiom/set-up-jeopardy-and-lead-time-to-manage-delay.html" target="_blank">Set Up Jeopardy and Lead Time</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/financials/25d/fafrm/integration-with-distributed-order-orchestration-integrated-subscriptions.html" target="_blank">Integration with Order Management Integrated Subscriptions</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/financials/23d/fafrm/guidelines-for-integrating-revenue-management-with-subscription.html" target="_blank">Integrating Revenue Management with Subscription Management</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/financials/25d/fafrm/contract-identification-rules.html" target="_blank">Contract Identification Rules</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/financials/25d/fafrm/overview-of-standalone-selling-prices.html" target="_blank">Overview of Standalone Selling Prices</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/financials/25d/fafrm/overview-of-revenue-management.html" target="_blank">Overview of Revenue Management</a>.
+      Illustrative representation — not an actual product screenshot.</p>
+
+    <!-- PREV / NEXT NAVIGATION -->
+    <div class="chapter-nav">
+      <a class="prev"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/">
+        <div class="nav-label">← Previous chapter</div>
+        <div class="nav-title">Chapter 6: Fusion Service: Knowledge Articles</div>
+      </a>
+      <a class="next"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        <div class="nav-label">Explore more →</div>
+        <div class="nav-title">Site Map: all chapters and tracks</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>Created by <a href="https://www.linkedin.com/in/veniltirou"
+         target="_blank">Venil Tirou</a> — Oracle CX Functional Consultant</p>
+      <p style="margin-top:6px;">© 2026 Venil Tirou. All rights reserved.
+      This is an independently created educational resource.
+      Not affiliated with or endorsed by Oracle Corporation.</p>
+    </div>
+
+  </main>
+  <script src="https://veniltirou.github.io/lead-to-revenue-storyboard/assets/sidebar.js" defer></script>
+</body>
+</html>

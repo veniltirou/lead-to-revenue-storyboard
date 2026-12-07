@@ -49,7 +49,7 @@ below describe target state for new work, not a mandate to fix old work.
 
 | Character | Status | Appears in | Notes |
 |---|---|---|---|
-| **James** | 🔒 Locked for new work (anchor not yet finalized) | *Frozen:* Sales Force Automation, Incentive Compensation, OIC Integrations. *Active:* Friday Debrief | Three visually distinct lineages exist across frozen chapters — left as-is, not being fixed. Friday Debrief's version (OIC/Friday-Debrief style: name badges, peach background, matches site branding) becomes the anchor for every *new* chapter going forward. Frozen chapters keep their own look. |
+| **James** | 🔒 Locked | *Frozen:* Sales Force Automation, Incentive Compensation, OIC Integrations. *Active:* Friday Debrief; The World of ABC Corporation (cast lineup); Chapter 7 One Machine, Order to Cash (Scenes 1, 2, 11, 17) | Senior Sales Rep. **Canonical look (the cast-lineup lineage, which matches Friday Debrief):** early thirties, light skin, short dark-brown hair with a side quiff, clean-shaven, long-sleeved green button-up shirt, dark grey trousers, black belt, navy lanyard with a white "James" badge. Reference: `characters/james-reference.png` (cropped from `abc-world/Scene01.png`). Chapter 7 is the first chapter drawn from it. Frozen chapters keep their own look. |
 | **Sarah** | ⚪ Free (does not appear in Friday Debrief) | *Frozen:* Incentive Compensation, OIC Integrations | No action needed now — she isn't in the chapter currently being touched. If she's written into a future new chapter, that's when she graduates to 🟡 Pending and gets a canonical pick, styled to match James's locked look. |
 | **Harrison** | ⚪ Free (one lineage, both frozen so far) | *Frozen:* OIC Integrations. *Active:* Friday Debrief | Both his appearances are within scope-frozen chapters as of this policy — Friday Debrief is being corrected for text/disclaimer issues but his design itself isn't being touched. Treat as a Rule 3 candidate the moment he's written into a chapter outside the OIC storyline. |
 | **Leila (Home, Sweet Home)** | ⚪ Free | *Frozen:* OIC Integrations | Appeared once, in a frozen chapter. No obligation. A different person from Leila at ABC (below). |
@@ -92,6 +92,13 @@ lineup on The World of ABC Corporation is his second appearance, so Rule 3
 applies. His Chapter 5 look is the only one and is used for the lineup
 figure; the reference stays `characters/alex-reference.png`.
 
+**2026-12-06: James's reference is the cast-lineup figure.** It is the
+same design as the Friday Debrief anchor (green shirt, navy lanyard, name
+badge) in a clean, front-facing, full-length pose, which is what an image
+generator needs. Chapter 7 is drawn from it. Chapter 7's other people
+(order coordinator, service coordinator, field technician, receivables
+specialist, revenue accountant) are unnamed and stay ⚪ Free.
+
 ## Workflow going forward
 
 1. Before writing a new chapter, check this table for every character who
@@ -108,8 +115,8 @@ figure; the reference stays `characters/alex-reference.png`.
 
 ## Open items (apply to new chapters only — nothing here touches frozen work)
 
-- [ ] Pick James's single canonical reference image (one clean, front-
-      facing, neutral pose) from Friday Debrief's art lineage.
+- [x] Pick James's single canonical reference image: `characters/james-reference.png`,
+      cropped from the cast lineup (`abc-world/Scene01.png`), decided 2026-12-06.
 - [ ] Generate James's multi-pose/expression reference sheet from that
       canonical image (talking, explaining, surprised, thinking,
       thumbs-up/success, standing) — this becomes the permanent asset
