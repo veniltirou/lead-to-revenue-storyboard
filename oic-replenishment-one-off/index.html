@@ -276,6 +276,58 @@
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://veniltirou.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "@id": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/",
+   "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/",
+   "headline": "The One-Off — An OIC Replenishment Integration for a Single Hilltop Site",
+   "name": "The One-Off — An OIC Replenishment Integration for a Single Hilltop Site",
+   "description": "A one-off replenishment integration — a remote HSH hilltop site whose route driver logs low-stock items from a non-Oracle mobile app, creating a purchase requisition in Oracle Procurement via the…",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "educationalLevel": "Beginner",
+   "learningResourceType": "Illustrated storyboard",
+   "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Oracle CX Storyboard Series",
+    "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+   },
+   "dateModified": "2026-06-11",
+   "image": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/Scene01.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Oracle CX Storyboard Series",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The One-Off — An OIC Replenishment Integration for a Single Hilltop Site",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
 
@@ -317,6 +369,8 @@
         5. Fusion Service: RMA, Loaner &amp; Depot Repair</a></li>
       <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/">
         6. Fusion Service: Knowledge Articles</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/">
+        7. Order to Cash: Berkley Automobiles</a></li>
       <li class="section-label">Advanced · Subscription Management</li>
       <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/usage-billing-deep-dive/">
         S1. Usage Billing: Allowance, Rollover &amp; Overage</a></li>
@@ -422,77 +476,77 @@
     <!-- SCENE 1 -->
     <div class="panel">
       <h3><span class="num">1</span>The Ask</h3>
-      <img src="Scene01.png" alt="James brings Harrison a one-off request at the ABC Corporation office: a single remote HSH hilltop site needs its restock route driver to place replenishment orders from a non-Oracle mobile app into Oracle Procurement." />
+      <img src="Scene01.webp" alt="James brings Harrison a one-off request at the ABC Corporation office: a single remote HSH hilltop site needs its restock route driver to place replenishment orders from a non-Oracle mobile app into Oracle Procurement." width="809" height="1312" fetchpriority="high" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> James brings Harrison a one-off — a single remote HSH hilltop site needs its restock route driver to place replenishment orders, from a non-Oracle mobile app, into ABC's Oracle Procurement. It's a scenario the standard setup doesn't cover.</div>
     </div>
 
     <!-- SCENE 2 -->
     <div class="panel">
       <h3><span class="num">2</span>The Situation</h3>
-      <img src="Scene02.png" alt="A route driver restocking beverages in a vending machine at a remote hilltop office site, with a rolling green-hills view through the window." />
+      <img src="Scene02.webp" alt="A route driver restocking beverages in a vending machine at a remote hilltop office site, with a rolling green-hills view through the window." width="1408" height="768" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> The real-world scenario, wordless — a route driver restocking beverages at a remote hilltop office site. Few occupants, a special route arrangement, off the beaten path: exactly the kind of edge case that justifies a targeted integration rather than reconfiguring the core system.</div>
     </div>
 
     <!-- SCENE 3 -->
     <div class="panel">
       <h3><span class="num">3</span>Harrison Takes It On</h3>
-      <img src="Scene03.png" alt="Harrison at his desk working on a laptop, building the OIC integration." />
+      <img src="Scene03.webp" alt="Harrison at his desk working on a laptop, building the OIC integration." width="809" height="1312" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Rather than build from scratch, Harrison first checks whether Oracle's own Procurement can accept requisitions from a non-Oracle system — and finds Oracle's <em>externally-managed-requisition</em> pattern, purpose-built for exactly this. He spends the week implementing it in OIC.</div>
     </div>
 
     <!-- SCENE 4 -->
     <div class="panel">
       <h3><span class="num">4</span>The Overview</h3>
-      <img src="Scene04.png" alt="The complete five-phase replenishment flow diagram: route driver's VBCS app POSTs to ABC's OIC trigger, then Phase 1 secure connection, Phase 2 inbound trigger and logging, Phase 3 enrichment and lookup, Phase 4 create and submit requisition inside a scope with a fault handler, and Phase 5 response." />
+      <img src="Scene04.webp" alt="The complete five-phase replenishment flow diagram: route driver's VBCS app POSTs to ABC's OIC trigger, then Phase 1 secure connection, Phase 2 inbound trigger and logging, Phase 3 enrichment and lookup, Phase 4 create and submit requisition inside a scope with a fault handler, and Phase 5 response." width="1600" height="996" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> A week later, Harrison presents the finished design — the complete five-phase replenishment flow in one diagram. The route driver's app POSTs to ABC's own trigger at the top; from there the flow runs left to right through to the requisition created and submitted in Oracle, with the fault-handling path drawn in.</div>
     </div>
 
     <!-- SCENE 5 -->
     <div class="panel">
       <h3><span class="num">5</span>Phase 1 — Secure OAuth 2.0 Connection</h3>
-      <img src="Scene05.png" alt="Phase 1 detail: five steps — initiate token request, OCI IAM validates and issues a JWT, receive and store the token, prepare the API request with the Authorization Bearer header, and invoke the OIC trigger." />
+      <img src="Scene05.webp" alt="Phase 1 detail: five steps — initiate token request, OCI IAM validates and issues a JWT, receive and store the token, prepare the API request with the Authorization Bearer header, and invoke the OIC trigger." width="1600" height="854" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Before the route driver's app can call ABC at all, it proves its identity — a token request (<code>grant_type=client_credentials</code>), OCI IAM validating the client and issuing a JWT bearer token (commonly ~3600s), then presenting <code>Authorization: Bearer &lt;TOKEN&gt;</code> on the call to ABC's own endpoint. The app only ever knows ABC's URI, never Oracle Procurement.</div>
     </div>
 
     <!-- SCENE 6 -->
     <div class="panel">
       <h3><span class="num">6</span>Phase 2 — Inbound Trigger &amp; Logging</h3>
-      <img src="Scene06.png" alt="Phase 2 detail: the inbound JSON payload with visitId, routeDriverId, propertyId, siteId, machineId and itemsLow, and a Logger writing the request to the Activity Stream." />
+      <img src="Scene06.webp" alt="Phase 2 detail: the inbound JSON payload with visitId, routeDriverId, propertyId, siteId, machineId and itemsLow, and a Logger writing the request to the Activity Stream." width="957" height="1041" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> The route driver's simple visit payload — visit ID, driver ID, site and machine IDs, and the low-stock items — arrives at ABC's REST trigger, <code>/logReplenishmentVisit</code>, and a Logger records it to the Activity Stream immediately, before any processing.</div>
     </div>
 
     <!-- SCENE 7 -->
     <div class="panel">
       <h3><span class="num">7</span>Phase 3 — Enrichment (Lookup + Assign)</h3>
-      <img src="Scene07.png" alt="Phase 3 detail: a Lookup resolving siteId, machineId and sku into Oracle's item and DeliverToLocationCode, and an Assign setting fixed values including ExternallyManagedFlag true." />
+      <img src="Scene07.webp" alt="Phase 3 detail: a Lookup resolving siteId, machineId and sku into Oracle's item and DeliverToLocationCode, and an Assign setting fixed values including ExternallyManagedFlag true." width="957" height="561" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> A Lookup resolves the driver's <code>siteId</code>, <code>machineId</code>, and <code>sku</code> into Oracle's item and the hilltop site's <code>DeliverToLocationCode</code>. An Assign sets the fixed values the app never sends — <code>RequisitioningBU</code>, <code>LineTypeCode: "Goods"</code>, <code>DestinationType: "Expense"</code>, and <code>ExternallyManagedFlag: true</code>.</div>
     </div>
 
     <!-- SCENE 8 -->
     <div class="panel">
       <h3><span class="num">8</span>Phase 4a — The Happy Path (Create + Submit)</h3>
-      <img src="Scene08.png" alt="Phase 4 happy path detail: the enriched purchaseRequisitions payload, and inside a Scope two invokes — create requisition (POST purchaseRequisitions, Incomplete status) followed by submit requisition via the submitRequisition action." />
+      <img src="Scene08.webp" alt="Phase 4 happy path detail: the enriched purchaseRequisitions payload, and inside a Scope two invokes — create requisition (POST purchaseRequisitions, Incomplete status) followed by submit requisition via the submitRequisition action." width="1077" height="1866" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Inside a Scope, two separate Invokes. First a POST to Oracle's real <code>purchaseRequisitions</code> resource creates the requisition in <em>Incomplete</em> status; then a second call submits it via the <code>submitRequisition</code> action — and because it's externally managed, Oracle bypasses the approval workflow. Note the two-call reality: "created" and "submitted" are distinct steps, and the gap between them is a real failure surface.</div>
     </div>
 
     <!-- SCENE 9 -->
     <div class="panel">
       <h3><span class="num">9</span>Phase 4b — When It Fails (The Fault Handler)</h3>
-      <img src="Scene09.png" alt="Phase 4 fault handler detail: on failure, a Logger records the fault, an ATP Invoke inserts the failure into REPLENISHMENT_ERROR_LOG, an URGENT email notification is sent, and a Rethrow pushes the fault onto the OIC Errors page." />
+      <img src="Scene09.webp" alt="Phase 4 fault handler detail: on failure, a Logger records the fault, an ATP Invoke inserts the failure into REPLENISHMENT_ERROR_LOG, an URGENT email notification is sent, and a Rethrow pushes the fault onto the OIC Errors page." width="1077" height="726" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> The error path, in its own spotlight. If either invoke fails — including the real "created but not submitted" gap — the Scope Fault Handler fires: a Logger captures the fault, an ATP Adapter <code>INSERT</code>s the failure (transaction ID, error code, timestamp, full failed payload, and <em>which</em> step failed) into a <code>REPLENISHMENT_ERROR_LOG</code> table, an <code>[URGENT]</code> email alerts ABC's Procurement contact, and a Rethrow pushes the failure onto OIC's Errors page so it stays visible and resubmittable. A Global Fault Handler sits beneath as the last-resort net.</div>
     </div>
 
     <!-- SCENE 10 -->
     <div class="panel">
       <h3><span class="num">10</span>Phase 5 — Simplified Response</h3>
-      <img src="Scene10.png" alt="Phase 5 detail: a Mapper narrowing Oracle's response down to status, requisitionNumber and a plain message, and a Respond action returning it to the route driver's app." />
+      <img src="Scene10.webp" alt="Phase 5 detail: a Mapper narrowing Oracle's response down to status, requisitionNumber and a plain message, and a Respond action returning it to the route driver's app." width="957" height="1041" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> On success, a second Mapper narrows Oracle's full response down to just what the route driver's app needs — status, requisition number, and a plain-language message — and Respond returns it. Simple in, simple out.</div>
     </div>
 
     <!-- SCENE 11 -->
     <div class="panel">
       <h3><span class="num">11</span>The Whole Flow, and Why a One-Off Deserves OIC</h3>
-      <img src="Scene04.png" alt="The complete five-phase replenishment flow diagram shown once more end to end." />
+      <img src="Scene04.webp" alt="The complete five-phase replenishment flow diagram shown once more end to end." width="1600" height="996" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> The complete flow once more, end to end. The takeaway: the vast majority of ABC's replenishment runs through the standard Oracle ecosystem — but a genuine one-off like this hilltop site is exactly where a lightweight, targeted OIC integration earns its place, without disturbing the core system.</div>
     </div>
 
