@@ -418,9 +418,11 @@
     <h2>Oracle Fusion Service</h2>
     <div class="storyboard" id="rma-loaner-repair">
       <div style="position:relative; width:100%; padding-top:56.25%; border-radius:8px; overflow:hidden; background:#000;">
-        <iframe src="https://www.youtube-nocookie.com/embed/5Vade2evXjk?rel=0" title="The Vending Machine That Called for Help — RMA, Loaner and Depot Repair"
-          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <button type="button" class="yt-facade" data-id="5Vade2evXjk" data-title="The Vending Machine That Called for Help — RMA, Loaner and Depot Repair" aria-label="Play video: The Vending Machine That Called for Help — RMA, Loaner and Depot Repair"
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; padding:0; cursor:pointer; background:#000 url(https://i.ytimg.com/vi/5Vade2evXjk/hqdefault.jpg) center/cover no-repeat;">
+          <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+        </button>
+        <noscript><a href="https://www.youtube.com/watch?v=5Vade2evXjk">Watch on YouTube</a></noscript>
       </div>
       <div class="what-it-shows" style="margin-top:14px;"><strong>The Vending Machine That Called for Help — RMA, Loaner and Depot Repair</strong> · 6 min · captions available (CC)
       <br><br>
@@ -439,9 +441,11 @@
 
     <div class="storyboard" id="knowledge-articles">
       <div style="position:relative; width:100%; padding-top:56.25%; border-radius:8px; overflow:hidden; background:#000;">
-        <iframe src="https://www.youtube-nocookie.com/embed/ZQsOvN7PD5U?rel=0" title="Alex Turns the Fix into Knowledge — Knowledge Articles"
-          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <button type="button" class="yt-facade" data-id="ZQsOvN7PD5U" data-title="Alex Turns the Fix into Knowledge — Knowledge Articles" aria-label="Play video: Alex Turns the Fix into Knowledge — Knowledge Articles"
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; padding:0; cursor:pointer; background:#000 url(https://i.ytimg.com/vi/ZQsOvN7PD5U/hqdefault.jpg) center/cover no-repeat;">
+          <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+        </button>
+        <noscript><a href="https://www.youtube.com/watch?v=ZQsOvN7PD5U">Watch on YouTube</a></noscript>
       </div>
       <div class="what-it-shows" style="margin-top:14px;"><strong>Alex Turns the Fix into Knowledge — Knowledge Articles</strong> · 6 min · captions available (CC)
       <br><br>
@@ -483,5 +487,16 @@
 
   </main>
   <script src="https://veniltirou.github.io/lead-to-revenue-storyboard/assets/sidebar.js" defer></script>
+
+  <script>
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.yt-facade'); if(!b) return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?rel=0&autoplay=1';
+    f.title=b.dataset.title; f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    f.style.cssText='position:absolute; top:0; left:0; width:100%; height:100%; border:0;';
+    b.replaceWith(f);
+  });
+  </script>
 </body>
 </html>
