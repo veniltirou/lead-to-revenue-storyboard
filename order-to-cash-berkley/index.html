@@ -290,6 +290,35 @@
      "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Oracle Order Management create the Field Service work order directly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. In this story an integration creates the install work order in Fusion Service when the machine ships, and Fusion Service sends the job to Oracle Field Service as an activity for scheduling and dispatch. Order Management orchestrates the order; it doesn't create the work order itself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a pause task in Oracle Order Management?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A step in an orchestration process that stops one order line until a condition is met: a date, a dependency or an outside event. Here the subscription line pauses until the machine's installation is confirmed, then resumes. A pause is not a hold: nothing is wrong with the line."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Oracle Revenue Management allocate a discount between an installation fee and a subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It shares the contract price in proportion to each promise's standalone selling price. In this chapter the $11,050 contract has a $500 installation (charged $250) and a $10,800 subscription, so the installation is allocated $489 and the subscription $10,561. The install earns more revenue than it billed, and the difference is a contract asset that shrinks to zero over the 24 months."
+     }
+    }
+   ]
   }
  ]
 }
@@ -398,6 +427,16 @@
       why the revenue Revenue Management recognizes is not the cash that came
       in.</p>
     </div>
+    <div class="quick-answer" style="border:2px solid #1f7a7a;background:#eef8f7;border-radius:8px;padding:14px 18px;margin:16px 0;">
+      <div style="font-weight:700;color:#1f7a7a;letter-spacing:.5px;font-size:.85em;margin-bottom:6px;">QUICK ANSWER</div>
+      <p style="margin:8px 0 2px;"><strong>Does Oracle Order Management create the Field Service work order directly?</strong></p>
+      <p style="margin:0 0 6px;">No. In this story an integration creates the install work order in Fusion Service when the machine ships, and Fusion Service sends the job to Oracle Field Service as an activity for scheduling and dispatch. Order Management orchestrates the order; it doesn&#x27;t create the work order itself.</p>
+      <p style="margin:8px 0 2px;"><strong>What is a pause task in Oracle Order Management?</strong></p>
+      <p style="margin:0 0 6px;">A step in an orchestration process that stops one order line until a condition is met: a date, a dependency or an outside event. Here the subscription line pauses until the machine&#x27;s installation is confirmed, then resumes. A pause is not a hold: nothing is wrong with the line.</p>
+      <p style="margin:8px 0 2px;"><strong>How does Oracle Revenue Management allocate a discount between an installation fee and a subscription?</strong></p>
+      <p style="margin:0 0 6px;">It shares the contract price in proportion to each promise&#x27;s standalone selling price. In this chapter the $11,050 contract has a $500 installation (charged $250) and a $10,800 subscription, so the installation is allocated $489 and the subscription $10,561. The install earns more revenue than it billed, and the difference is a contract asset that shrinks to zero over the 24 months.</p>
+    </div>
+
 
     <div class="scenario-box" style="border-left-color:#1f7a7a; background-color:#eef8f7;">
       <strong>By the end of this chapter you can explain:</strong>
