@@ -245,6 +245,58 @@
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://veniltirou.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "@id": "https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/",
+   "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/",
+   "headline": "When the Cash Arrives — Oracle Incentive Compensation",
+   "name": "When the Cash Arrives — Oracle Incentive Compensation",
+   "description": "Leila is about to sell Winter Warm-Up, a program that pays only when a shop's cash arrives. Lisa walks her through last winter: three shops booked $2,700, two paid $2,100, and the rep earned $210.",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "educationalLevel": "Beginner",
+   "learningResourceType": "Illustrated storyboard",
+   "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Oracle CX Storyboard Series",
+    "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+   },
+   "dateModified": "2026-06-11",
+   "image": "https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/Cash00.jpg"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Oracle CX Storyboard Series",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "When the Cash Arrives — Oracle Incentive Compensation",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
 
@@ -401,64 +453,64 @@
 
     <div class="storyboard">
       <h3>Prologue — How Will Winter Pay Me?</h3>
-      <img src="Cash00.jpg"
-           alt="At Lisa's desk, Leila holds up a Winter Warm-Up flyer showing a hot-drinks machine, hot chocolate and spiced apple cider, and asks how she'll get paid; Lisa answers not like your usual deals, and offers to show her last winter" />
+      <img src="Cash00.webp"
+           alt="At Lisa's desk, Leila holds up a Winter Warm-Up flyer showing a hot-drinks machine, hot chocolate and spiced apple cider, and asks how she'll get paid; Lisa answers not like your usual deals, and offers to show her last winter" width="1600" height="1600" fetchpriority="high" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Leila asks the right question before her first deal, not after her first paycheck. Winter Warm-Up runs on a different plan from her usual deals, and the difference isn't the rate. It's <strong>the event that pays</strong>: on this program, signing a shop pays nothing by itself. Lisa uses last winter's results because a finished season shows every outcome at once: a shop that paid on time, one that paid late and one that never paid.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 1 — Booked or Paid</h3>
-      <img src="Cash01.jpg"
-           alt="The projector compares two flows. Your usual deals: order booked, VENDING, 5% earned. Winter Warm-Up: order booked, WINTER_BOOKED, $0; payment received, WINTER_PAID, 10% earned. Leila asks so signing a shop pays nothing? Lisa answers on winter deals, their payment pays you" />
+      <img src="Cash01.webp"
+           alt="The projector compares two flows. Your usual deals: order booked, VENDING, 5% earned. Winter Warm-Up: order booked, WINTER_BOOKED, $0; payment received, WINTER_PAID, 10% earned. Leila asks so signing a shop pays nothing? Lisa answers on winter deals, their payment pays you" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Both plans start from a signed deal; what differs is which transaction each plan counts. Leila's Junior Sales Rep Plan counts <strong>VENDING</strong>, so an order pays her in the month it's booked. The Winter Warm-Up Plan's only measure counts <strong>WINTER_PAID</strong>. A winter order still reaches OFIC through ABC's normal order import and is still credited to the rep, but classification puts it in <strong>WINTER_BOOKED</strong>, which no plan counts. A category earns nothing on its own; a plan's measure decides. Both winter categories sit outside VENDING, so the vending measure never counts them either.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 2 — From Finance to OFIC</h3>
-      <img src="Cash02.jpg"
-           alt="The projector shows three boxes: Finance payments report, a form marked Type: PAYMENT and Product: Winter Warm-Up, and OFIC Transaction Import. Lisa says each month she loads the shops' payments into OFIC; Leila says so no payment means no transaction" />
+      <img src="Cash02.webp"
+           alt="The projector shows three boxes: Finance payments report, a form marked Type: PAYMENT and Product: Winter Warm-Up, and OFIC Transaction Import. Lisa says each month she loads the shops' payments into OFIC; Leila says so no payment means no transaction" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> OFIC can't see a payment on its own. Oracle's standard ERP import brings in orders and invoices only, and an invoice isn't updated once it's imported, so OFIC never learns that a bill was paid. Each month ABC's finance team sends Lisa a report of the payments applied to invoices. She keeps the program shops' rows and fills in Oracle's transaction import template: Transaction Type <strong>PAYMENT</strong>, Product <strong>Winter Warm-Up</strong>, the receipt number as the transaction number, the date the cash was applied as the event date, and the amount applied. Then she runs <strong>Run All Transaction Processes</strong>. A payment doesn't carry a salesperson or a product, which is why Lisa adds the product and a credit rule on the customer decides who gets the credit. Leila gets the point at once: <strong>no payment, no transaction</strong>.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 3 — Last Winter's New Rep</h3>
-      <img src="Cash03.jpg"
-           alt="The projector lists Rep A (name hidden) orders: Alpine Tire Shop $1,200, Bluebird Hair Studio $900 and Corner Wash Laundromat $600, each WINTER_BOOKED and $0.00; booked $2,700, earned $0.00. Lisa says no earnings, on purpose; Leila says unlike my coffee deal, nothing broke" />
+      <img src="Cash03.webp"
+           alt="The projector lists Rep A (name hidden) orders: Alpine Tire Shop $1,200, Bluebird Hair Studio $900 and Corner Wash Laundromat $600, each WINTER_BOOKED and $0.00; booked $2,700, earned $0.00. Lisa says no earnings, on purpose; Leila says unlike my coffee deal, nothing broke" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Lisa hides the rep's name, because pay is confidential; in OFIC, reps see only their own earnings. Last winter this rep, new at the time, signed three shops in November for <strong>$2,700</strong>. All three orders were credited and classified WINTER_BOOKED, and all three show $0.00. Leila recognizes the symptom from her coffee deal in <a href="https://veniltirou.github.io/lead-to-revenue-storyboard/five-questions-before-payday/" style="color:#c74b00;">Five Questions Before Payday</a>: credit, but no earnings. The difference is intent. There, a category sat outside her plan by mistake; here, no plan counts WINTER_BOOKED because ABC chose to pay on cash.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 4 — Alpine Tire Pays on Time</h3>
-      <img src="Cash04.jpg"
-           alt="Three cards: Payment R-1041, Alpine Tire Shop, Dec 20, $1,200; Credit: Rep A 100%, WINTER_PAID; Earned $120.00. Lisa says 10% of the payment, in the month it arrived; Leila says the cash arrived, so the commission did too" />
+      <img src="Cash04.webp"
+           alt="Three cards: Payment R-1041, Alpine Tire Shop, Dec 20, $1,200; Credit: Rep A 100%, WINTER_PAID; Earned $120.00. Lisa says 10% of the payment, in the month it arrived; Leila says the cash arrived, so the commission did too" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Alpine Tire paid its $1,200 on December 20, and the payment came in on December's upload as one PAYMENT transaction. The customer credit rule gave Rep A 100%, classification put it in WINTER_PAID, and the plan paid <strong>$1,200 × 10% = $120</strong> in December. The event date, the day the cash was applied, decides which month pays. Because the plan calculates <strong>per event</strong>, each payment shows as its own line of earnings, so a rep can see which shop's payment paid her.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 5 — Bluebird Pays Late</h3>
-      <img src="Cash05.jpg"
-           alt="A timeline from November to April shows the winter season from December to February and the plan dates from November to April; a marker on March reads Bluebird Hair Studio paid $900, earned $90. Lisa says Bluebird paid after winter, and it still counted; Leila says because the plan runs to April" />
+      <img src="Cash05.webp"
+           alt="A timeline from November to April shows the winter season from December to February and the plan dates from November to April; a marker on March reads Bluebird Hair Studio paid $900, earned $90. Lisa says Bluebird paid after winter, and it still counted; Leila says because the plan runs to April" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Bluebird's bill was due in January, but its $900 arrived on March 10, after the season. Rep A earned nothing from it in December, January or February, and <strong>$90</strong> in March. It still counted because the plan's dates run to the end of April, and OFIC pays a credit only if a plan is assigned on its event date. Had the plan ended with the season, this payment would have arrived with no plan to pay it. Late cash means late commission, not lost commission, as long as the plan's dates allow for it.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 6 — Corner Wash Never Pays</h3>
-      <img src="Cash06.jpg"
-           alt="The projector shows invoice INV-5014, Corner Wash Laundromat, $600, stamped UNPAID, and an ABC van collecting the machine, with Earned $0.00 beneath. Lisa says nothing paid early, nothing to take back; Leila says and ABC got its machine back" />
+      <img src="Cash06.webp"
+           alt="The projector shows invoice INV-5014, Corner Wash Laundromat, $600, stamped UNPAID, and an ABC van collecting the machine, with Earned $0.00 beneath. Lisa says nothing paid early, nothing to take back; Leila says and ABC got its machine back" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Corner Wash never paid its $600. No payment means no row in Finance's report, so no transaction, no credit and <strong>$0</strong> for the rep. Nothing was paid early, so nothing has to be taken back. Compare <a href="https://veniltirou.github.io/lead-to-revenue-storyboard/payment-not-final/" style="color:#c74b00;">When the Payment Isn't Final</a>, where commission is paid on the invoice and recovered when the money doesn't come. ABC collected its machine at the end of January, which is what makes Winter Warm-Up a low-risk program to sell to small, new businesses.
       </div>
     </div>
     <div class="storyboard">
       <h3>Scene 7 — Booked $2,700, Earned $210</h3>
-      <img src="Cash07.jpg"
-           alt="Three tiles read Booked $2,700, Paid $2,100 and Earned $210, with 10% of every payment beneath. Lisa says pick shops that will pay, and follow up until they do; Leila says so my job isn't done when they sign" />
+      <img src="Cash07.webp"
+           alt="Three tiles read Booked $2,700, Paid $2,100 and Earned $210, with 10% of every payment beneath. Lisa says pick shops that will pay, and follow up until they do; Leila says so my job isn't done when they sign" width="1600" height="1600" loading="lazy" decoding="async" />
       <div class="what-it-shows">
         <strong>What this shows:</strong> Last winter in three numbers: <strong>$2,700 booked, $2,100 paid, $210 earned</strong> ($120 + $90). On this plan the rep's pay follows the customer's cash, so the rep has a reason to care whether the customer pays. That is why companies pay on cash. For Leila, the job now runs past the signature: choose shops that will pay, and follow up until they do.
       </div>

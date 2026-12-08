@@ -276,6 +276,58 @@
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://veniltirou.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "@id": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/",
+   "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/",
+   "headline": "OIC Under the Hood — What Home, Sweet Home Never Sees",
+   "name": "OIC Under the Hood — What Home, Sweet Home Never Sees",
+   "description": "A 7-scene, phase-by-phase walkthrough of the same OIC build from \"Oracle Integration Cloud\" and \"The Friday Debrief\" — OAuth, the real Oracle field names and REST resource, and the fault path,…",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "educationalLevel": "Beginner",
+   "learningResourceType": "Illustrated storyboard",
+   "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Oracle CX Storyboard Series",
+    "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+   },
+   "dateModified": "2026-07-25",
+   "image": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/Scene01.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Oracle CX Storyboard Series",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "OIC Under the Hood — What Home, Sweet Home Never Sees",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
 
@@ -413,56 +465,56 @@
     <!-- STEP 1 -->
     <div class="panel">
       <h3><span class="num">1</span>The Ask</h3>
-      <img src="Scene01.png" alt="James asks Harrison for a deeper technical walkthrough of the OIC build, beyond the plain-language Friday recap." />
+      <img src="Scene01.webp" alt="James asks Harrison for a deeper technical walkthrough of the OIC build, beyond the plain-language Friday recap." width="1070" height="992" fetchpriority="high" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> James credits the OIC build for winning the Home, Sweet Home deal and asks Harrison for a full technical walkthrough — not the simplified Friday version — before pitching the same pattern to the next customer.</div>
     </div>
 
     <!-- STEP 2 -->
     <div class="panel">
       <h3><span class="num">2</span>Phase 1 — Proving Who's Calling</h3>
-      <img src="Scene02.png" alt="Harrison explains Phase 1 to James: HSH's system requests a token via OAuth 2.0 client credentials from OCI IAM, receives a JWT bearer token, then calls OIC's trigger endpoint with that token in the Authorization header." />
+      <img src="Scene02.webp" alt="Harrison explains Phase 1 to James: HSH's system requests a token via OAuth 2.0 client credentials from OCI IAM, receives a JWT bearer token, then calls OIC's trigger endpoint with that token in the Authorization header." width="1300" height="1209" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Before HSH's system can call ABC at all, it has to prove its identity — requesting a token, having OCI IAM validate and issue a JWT bearer token, then presenting that token on every subsequent call. ABC never handles a password directly.</div>
     </div>
 
     <!-- STEP 3 -->
     <div class="panel">
       <h3><span class="num">3</span>Phase 2 — Receiving It, Logging It First</h3>
-      <img src="Scene03.png" alt="Harrison explains Phase 2 to James: the REST trigger at /createSalesOrder receives HSH's order payload, and a Logger records the tracking ID before anything else happens." />
+      <img src="Scene03.webp" alt="Harrison explains Phase 2 to James: the REST trigger at /createSalesOrder receives HSH's order payload, and a Logger records the tracking ID before anything else happens." width="1300" height="1209" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> HSH's actual JSON payload — order ID, property ID, and requested equipment — arrives at ABC's own REST endpoint, /createSalesOrder, and gets logged immediately, before any processing happens.</div>
     </div>
 
     <!-- STEP 4 -->
     <div class="panel">
       <h3><span class="num">4</span>Phase 3 — Translating Into Oracle's Terms</h3>
-      <img src="Scene04.png" alt="Harrison explains Phase 3 to James: a Lookup table translates HSH's property ID into Oracle's internal BuyingPartyNumber, and an Assign action sets a fixed business unit variable." />
+      <img src="Scene04.webp" alt="Harrison explains Phase 3 to James: a Lookup table translates HSH's property ID into Oracle's internal BuyingPartyNumber, and an Assign action sets a fixed business unit variable." width="1300" height="1209" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> A Lookup table resolves HSH's property ID into the internal BuyingPartyNumber Oracle Order Management actually needs, and a fixed business unit code gets assigned — a value HSH's system was never expected to provide.</div>
     </div>
 
     <!-- STEP 5 -->
     <div class="panel">
       <h3><span class="num">5</span>Phase 4 — Two Separate Things, Not One</h3>
-      <img src="Scene05.png" alt="Harrison explains Phase 4 to James: a Mapper builds the enriched payload with no network call, then a separate Invoke action POSTs it to Oracle's actual salesOrdersForOrderHub REST resource." />
+      <img src="Scene05.webp" alt="Harrison explains Phase 4 to James: a Mapper builds the enriched payload with no network call, then a separate Invoke action POSTs it to Oracle's actual salesOrdersForOrderHub REST resource." width="1300" height="1209" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Two distinct actions, not one — a Mapper assembles the full payload Oracle expects (no network call yet), then Invoke actually POSTs it to Oracle's real REST resource, salesOrdersForOrderHub, which HSH never sees or needs to know about.</div>
     </div>
 
     <!-- STEP 6 -->
     <div class="panel">
       <h3><span class="num">6</span>Phase 5 — Narrowing the Response on Purpose</h3>
-      <img src="Scene06.png" alt="Harrison explains Phase 5 to James: on success, a second Mapper strips Oracle's full response down to status, order number and a message. On fault, the same branch formats a clean error." />
+      <img src="Scene06.webp" alt="Harrison explains Phase 5 to James: on success, a second Mapper strips Oracle's full response down to status, order number and a message. On fault, the same branch formats a clean error." width="1300" height="1209" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> Oracle's raw response — order number, header ID, internal status codes — gets deliberately trimmed by a second Mapper down to just what HSH needs, on both the success and fault paths.</div>
     </div>
 
     <!-- STEP 7 -->
     <div class="panel">
       <h3><span class="num">7</span>All Five Phases, Left to Right</h3>
-      <img src="Scene07.png" alt="The complete five-phase flow in one diagram: secure connection, inbound trigger and logging, data enrichment, JSON transformation and invoke, and response management, with the public ABC-defined URI and Oracle's internal REST resource both labeled." />
+      <img src="Scene07.webp" alt="The complete five-phase flow in one diagram: secure connection, inbound trigger and logging, data enrichment, JSON transformation and invoke, and response management, with the public ABC-defined URI and Oracle's internal REST resource both labeled." width="1600" height="893" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> All five phases in one continuous diagram, now anchored at the top by the actual trigger — HSH's POST call to the REST endpoint Harrison exposed — so the whole flow reads start to finish without needing the rest of the chapter for context.</div>
     </div>
 
     <!-- STEP 8 -->
     <div class="panel">
       <h3><span class="num">8</span>The Payoff</h3>
-      <img src="Scene08.png" alt="James and Harrison in the lobby. James notes this technical detail is exactly what was needed to move the automobile-sector deal forward, already proven rather than theoretical." />
+      <img src="Scene08.webp" alt="James and Harrison in the lobby. James notes this technical detail is exactly what was needed to move the automobile-sector deal forward, already proven rather than theoretical." width="1070" height="992" loading="lazy" decoding="async" />
       <div class="what-it-shows"><strong>What this shows:</strong> James connects the technical depth just covered to the next deal already in the pipeline, confirming this is a repeatable pattern, not a one-off build.</div>
     </div>
 

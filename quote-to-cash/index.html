@@ -77,6 +77,58 @@
   <!-- GoatCounter analytics -->
   <script data-goatcounter="https://veniltirou.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "@id": "https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/",
+   "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/",
+   "headline": "Quote-to-Cash Across Oracle Fusion",
+   "name": "Quote-to-Cash Across Oracle Fusion",
+   "description": "One XYZ Corporation deal, 10 beverage units on a 36-month subscription, followed through eight connected Fusion applications: from the signed quote to recognized revenue and a closed service ticket,…",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "educationalLevel": "Beginner",
+   "learningResourceType": "Illustrated storyboard",
+   "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Oracle CX Storyboard Series",
+    "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+   },
+   "dateModified": "2026-12-08",
+   "image": "https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/Q2C_Scene01.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Oracle CX Storyboard Series",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Quote-to-Cash Across Oracle Fusion",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
 
@@ -194,61 +246,61 @@
 
     <div class="panel">
       <h3><span class="num">1</span>It Starts with a Signed Quote <span class="apptag">Oracle CPQ / Quoting</span></h3>
-      <img src="Q2C_Scene01.png" alt="James at ABC Corporation holds up a signed quote for XYZ Corporation — 10 beverage vending units, 36-month subscription." />
+      <img src="Q2C_Scene01.webp" alt="James at ABC Corporation holds up a signed quote for XYZ Corporation — 10 beverage vending units, 36-month subscription." width="1376" height="768" fetchpriority="high" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Everything downstream begins with one artifact — the signed quote in CPQ. XYZ commits to 10 beverage vending units on a 36-month subscription. Until this quote exists, nothing is created in any other application. This is the upstream origin of the entire quote-to-cash flow.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">2</span>The Order Orchestrates Everything <span class="apptag">Oracle Order Management</span></h3>
-      <img src="Q2C_Scene02.png" alt="The signed quote becomes an order in Order Management, fanning out to the subscription, the asset record, and the invoice." />
+      <img src="Q2C_Scene02.webp" alt="The signed quote becomes an order in Order Management, fanning out to the subscription, the asset record, and the invoice." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> The quote becomes an order, and Order Management is the orchestration hub. From this single order it fans work out in parallel — creating the subscription, triggering the asset records, and feeding the billing. Order Management is the conductor upstream of Subscription Management, not a step after it.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">3</span>The Subscription Contract Is Born <span class="apptag">Oracle Subscription Management</span></h3>
-      <img src="Q2C_Scene03.png" alt="Subscription Management creates Subscription 2002 for XYZ — a 36-month header, 10 beverage-unit lines, monthly billing." />
+      <img src="Q2C_Scene03.webp" alt="Subscription Management creates Subscription 2002 for XYZ — a 36-month header, 10 beverage-unit lines, monthly billing." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Subscription Management converts the order lines into a live contract — a header (36-month term), lines (10 covered units), and a monthly billing schedule. This is the center of gravity: every other application in this chapter either feeds it or is driven by it.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">4</span>Each Unit Becomes a Tracked Asset <span class="apptag">Oracle Asset / Installed Base</span></h3>
-      <img src="Q2C_Scene04.png" alt="Installed Base shows an asset record per unit with serial numbers, each linked to the subscription as a covered asset." />
+      <img src="Q2C_Scene04.webp" alt="Installed Base shows an asset record per unit with serial numbers, each linked to the subscription as a covered asset." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> As units are delivered, each one gets an asset record in Installed Base, linked to the subscription as a covered asset. Asset Management <em>tracks</em> the units — it does not build them. This covered-asset link is exactly what lets Field and Fusion Service verify what's covered later on.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">5</span>The Technician Installs the Unit <span class="apptag">Oracle Field Service</span></h3>
-      <img src="Q2C_Scene05.png" alt="A field technician installs a beverage vending unit in XYZ's kitchen, work order in hand, as James looks on." />
+      <img src="Q2C_Scene05.webp" alt="A field technician installs a beverage vending unit in XYZ's kitchen, work order in hand, as James looks on." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Once the units ship, an install work order is created in Fusion Service, typically by an integration that listens for the order's fulfillment. That work order sends an activity to Oracle Field Service, where it is scheduled and dispatched, and a technician installs the units on site at XYZ. The key point: this install is triggered by the <em>order's fulfillment</em>, not by a support call. Order Management doesn't create the work order itself; the integration connects the two.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">6</span>The Invoice Goes Out, Cash Comes In <span class="apptag">Oracle Receivables (AR)</span></h3>
-      <img src="Q2C_Scene06.png" alt="Receivables raises an invoice for XYZ — a one-time install fee and a recurring monthly charge, billed." />
+      <img src="Q2C_Scene06.webp" alt="Receivables raises an invoice for XYZ — a one-time install fee and a recurring monthly charge, billed." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Subscription Management hands its bill lines — the one-time install fee and the recurring monthly charge — to Receivables, which raises the invoice. This is the cash side of quote-to-cash: money billed and collected. <strong>Financial module 1 of 2.</strong></p>
     </div>
 
     <div class="panel">
       <h3><span class="num">7</span>Revenue Is Earned Month by Month <span class="apptag">Oracle Revenue Management (RMCS)</span></h3>
-      <img src="Q2C_Scene07.png" alt="Revenue Management spreads the contract value evenly across 36 months, recognized a slice at a time, distinct from the lump of cash." />
+      <img src="Q2C_Scene07.webp" alt="Revenue Management spreads the contract value evenly across 36 months, recognized a slice at a time, distinct from the lump of cash." width="1600" height="914" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Cash arriving is not the same as revenue earned. Revenue Management spreads the contract value evenly across all 36 months, recognizing a slice each period as the service is delivered. This is the accounting side — deliberately distinct from the cash side in Scene 6. <strong>Financial module 2 of 2.</strong></p>
     </div>
 
     <div class="panel">
       <h3><span class="num">8</span>Months Later: A Unit Needs Service <span class="apptag">Oracle Fusion Service</span></h3>
-      <img src="Q2C_Scene08.png" alt="Month 7 after go-live: a unit shows a warning; a call-center agent logs ticket WO-4471 and checks coverage against the active subscription." />
+      <img src="Q2C_Scene08.webp" alt="Month 7 after go-live: a unit shows a warning; a call-center agent logs ticket WO-4471 and checks coverage against the active subscription." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> Well after go-live (Month 7 here), a unit acts up. XYZ calls; the call center logs a ticket in Fusion Service and checks entitlement against the subscription — it's active, so service is covered. Only then is a technician dispatched. This is <em>servicing</em>, not install — and it's why the covered-asset link from Scene 4 matters.</p>
     </div>
 
     <div class="panel">
       <h3><span class="num">9</span>The Loop Closes, Everyone's Happy <span class="apptag">Field Service + Fusion Service</span></h3>
-      <img src="Q2C_Scene09.png" alt="The technician resolves the unit on site, the same ticket WO-4471 is closed, and an XYZ employee enjoys a cold drink." />
+      <img src="Q2C_Scene09.webp" alt="The technician resolves the unit on site, the same ticket WO-4471 is closed, and an XYZ employee enjoys a cold drink." width="1376" height="768" loading="lazy" decoding="async" />
       <p class="shows"><strong>What this shows:</strong> The technician resolves the issue on site and the same ticket (WO-4471, open in Scene 8) is closed. Quote-to-cash becomes quote-to-cash-to-care: CPQ, Order Management, Subscription Management, Asset/Installed Base, Field Service, Receivables, Revenue Management, and Fusion Service have each played their part in one connected loop.</p>
     </div>
 
     <h2>The Whole Story in One Map</h2>
     <div class="panel">
-      <img src="subscription-management-integrations-flow.png" alt="Quote-to-cash integration flow: signed quote, order, subscription, invoice, revenue over time, plus field-service install and call-center service, with the two financial modules highlighted." />
+      <img src="subscription-management-integrations-flow.webp" alt="Quote-to-cash integration flow: signed quote, order, subscription, invoice, revenue over time, plus field-service install and call-center service, with the two financial modules highlighted." width="1600" height="820" loading="lazy" decoding="async" />
       <p class="shows"><strong>The nine scenes, summarized:</strong> a signed quote flows into the order, which orchestrates the subscription, the asset records and the billing; Receivables invoices the cash while Revenue Management recognizes the value over the term; and Field Service and Fusion Service deliver and support the units. The two green steps — Receivables and Revenue Management — are the financial modules that make this a genuine cross-module, quote-to-cash flow.</p>
     </div>
 
