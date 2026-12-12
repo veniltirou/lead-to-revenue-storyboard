@@ -1,0 +1,23 @@
+# Query 3. The question an AI seller assistant must answer before acting:
+# "Can James send Ray a marketing message, and on which channel?"
+# The agent doesn't guess. It walks the graph:
+# person -> contact relationship -> contact points -> preferences.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?person ?channel ?address ?marketingConsent ?verdict
+WHERE {
+  ?p c360:fullName "Ray Castillo" ; c360:fullName ?person .
+  ?rel c360:contact ?p ; c360:hasContactPoint ?cp .
+  ?cp a ?cpType ; c360:value ?address .
+  ?cpType rdfs:subClassOf c360:ContactPoint ; rdfs:label ?channel .
+  OPTIONAL {
+    ?cp c360:hasPreference ?pref .
+    ?pref c360:purpose c360:Marketing ; c360:consentStatus ?status .
+    ?status skos:prefLabel ?statusLabel .
+  }
+  BIND(COALESCE(?statusLabel, "No consent recorded") AS ?marketingConsent)
+  BIND(IF(BOUND(?status) && ?status = c360:OptIn, "Allowed", "Not allowed") AS ?verdict)
+}
+ORDER BY ?channel

@@ -1,0 +1,24 @@
+# Query 4. Governed definitions: one meaning of "customer status" for every team.
+#   Active customer  = has at least one Active subscription.
+#   Churned customer = had a subscription, but none is Active now.
+#   Lost prospect    = never had a subscription, and has a Lost opportunity.
+#   Prospect         = anything else.
+# Note: a lost deal is NOT churn. Churn needs a customer to leave.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+
+SELECT ?organization ?status ?why
+WHERE {
+  ?org a c360:Organization ; c360:legalName ?organization .
+  BIND(EXISTS { ?s a c360:Subscription ; c360:forCustomer ?org ; c360:status c360:Active } AS ?hasActive)
+  BIND(EXISTS { ?s a c360:Subscription ; c360:forCustomer ?org } AS ?hadAny)
+  BIND(EXISTS { ?o a c360:Opportunity ; c360:forCustomer ?org ; c360:status c360:Lost } AS ?hasLost)
+  BIND(
+    IF(?hasActive, "Active customer",
+    IF(?hadAny,    "Churned customer",
+    IF(?hasLost,   "Lost prospect", "Prospect"))) AS ?status)
+  BIND(
+    IF(?hasActive, "At least one active subscription",
+    IF(?hadAny,    "Subscriptions exist, none active",
+    IF(?hasLost,   "No subscription ever; a deal was lost", "No subscription, no lost deal"))) AS ?why)
+}
+ORDER BY ?status

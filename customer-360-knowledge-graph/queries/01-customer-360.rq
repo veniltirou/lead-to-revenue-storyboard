@@ -1,0 +1,41 @@
+# Query 1. The customer 360: everything one hop or two away from Route 66.
+# Each UNION block walks one kind of connection out from the golden record.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+PREFIX ex:   <https://veniltirou.github.io/lead-to-revenue-storyboard/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?kind ?item ?detail
+WHERE {
+  {
+    ex:route66 c360:hasSite ?s .
+    ?s c360:siteName ?item ; c360:sitePurpose ?p .
+    ?p skos:prefLabel ?detail .
+    BIND("Site" AS ?kind)
+  } UNION {
+    ?rel c360:contactOf ex:route66 ; c360:contact ?person ; c360:jobTitle ?detail .
+    ?person c360:fullName ?item .
+    BIND("Contact" AS ?kind)
+  } UNION {
+    ex:route66 c360:accountOwner ?e .
+    ?e c360:fullName ?item .
+    BIND("Account owner" AS ?kind) BIND("ABC Corporation" AS ?detail)
+  } UNION {
+    ex:route66 c360:salesTeamMember ?e .
+    ?e c360:fullName ?item ; c360:jobTitle ?detail .
+    BIND("Sales team" AS ?kind)
+  } UNION {
+    ?x a ?type ; c360:forCustomer ex:route66 ; c360:number ?item ; c360:status ?st .
+    VALUES ?type { c360:Opportunity c360:Subscription c360:ServiceRequest }
+    ?type <http://www.w3.org/2000/01/rdf-schema#label> ?kind .
+    ?st skos:prefLabel ?detail .
+  } UNION {
+    ?a a c360:Asset ; c360:forCustomer ex:route66 ; c360:serialNumber ?item ; c360:title ?detail .
+    BIND("Asset" AS ?kind)
+  } UNION {
+    ?i a c360:Invoice ; c360:forCustomer ex:route66 ; c360:number ?item .
+    OPTIONAL { ?i c360:paidDate ?paid }
+    BIND("Invoice" AS ?kind)
+    BIND(IF(BOUND(?paid), CONCAT("Paid ", STR(?paid)), "Unpaid") AS ?detail)
+  }
+}
+ORDER BY ?kind ?item
