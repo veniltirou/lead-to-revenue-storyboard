@@ -262,7 +262,13 @@ ex:opp-3355 a c360:Opportunity ;
 # so the "who needs a call" query should leave it out.
 ex:berkley a c360:Organization ;
     c360:legalName "Berkley Automobiles" ;
+    c360:hasSite ex:berkley-site ;
     c360:accountOwner ex:james .
+
+ex:berkley-site a c360:Site ;
+    c360:siteName "Berkley dealership" ;
+    c360:address "Berkley, CO" ;
+    c360:sitePurpose c360:BillTo , c360:ShipTo .
 
 ex:rec-erp-bk a c360:SourceRecord ;
     c360:fromSourceSystem ex:src-erp ;
@@ -282,6 +288,7 @@ ex:asset-bv51108 a c360:Asset ;
     c360:serialNumber "BV-51108" ;
     c360:title "BV-500 beverage machine" ;
     c360:forCustomer ex:berkley ;
+    c360:forSite ex:berkley-site ;
     c360:coveredBy ex:sub-2291 .
 
 ex:inv-bk-nov a c360:Invoice ;
