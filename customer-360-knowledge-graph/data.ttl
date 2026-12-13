@@ -78,10 +78,12 @@ ex:decision-r66-name a c360:AttributeDecision ;
     c360:wonFrom ex:rec-dnb-r66 ;
     c360:confidence 95 .
 
-ex:decision-r66-billto a c360:AttributeDecision ;
+# Addresses and contacts are not decided by confidence scores: in an Oracle CDM
+# merge they move over from the duplicates to the golden record.
+ex:decision-r66-phone a c360:AttributeDecision ;
     c360:forRecord ex:route66 ;
-    c360:attributeName "billToAddress" ;
-    c360:survivingValue "Denver, CO" ;
+    c360:attributeName "mainPhone" ;
+    c360:survivingValue "303-555-0100" ;
     c360:wonFrom ex:rec-erp-r66 ;
     c360:confidence 90 .
 
