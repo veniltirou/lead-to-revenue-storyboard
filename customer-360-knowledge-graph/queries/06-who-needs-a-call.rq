@@ -1,0 +1,48 @@
+# Query 6. James's question across ALL his customers: who needs a call this week, and how?
+# One account page answers "how is Route 66 doing?". This answers it for every
+# customer at once, by joining Sales, Service, Subscription and Billing data.
+#
+# "Needs a call" (one agreed meaning for every team), for active customers:
+#   - an open high-severity service request, or
+#   - an invoice paid late or still unpaid after its due date, or
+#   - a subscription that ends within six months (before 2027-06-12).
+# How to reach them: a contact whose channel is OK for a sales conversation
+# (Marketing consent = Opted in). Dates are fixed at 2026-12-12 so results repeat.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?customer ?needsCall ?reasons ?callWho ?okChannel
+WHERE {
+  ?org a c360:Organization ; c360:legalName ?customer ; c360:accountOwner ?owner .
+  ?owner c360:fullName "James" .
+  FILTER EXISTS { ?s a c360:Subscription ; c360:forCustomer ?org ; c360:status c360:Active }
+
+  BIND(EXISTS { ?sr a c360:ServiceRequest ; c360:forCustomer ?org ;
+                    c360:status c360:Open ; c360:severity c360:High } AS ?openHighSR)
+  BIND(EXISTS { ?i a c360:Invoice ; c360:forCustomer ?org ; c360:dueDate ?d ; c360:paidDate ?p .
+                FILTER(?p > ?d) } AS ?paidLate)
+  BIND(EXISTS { ?i2 a c360:Invoice ; c360:forCustomer ?org ; c360:dueDate ?d2 .
+                FILTER NOT EXISTS { ?i2 c360:paidDate ?any }
+                FILTER(?d2 < "2026-12-12"^^xsd:date) } AS ?overdue)
+  BIND(EXISTS { ?s2 a c360:Subscription ; c360:forCustomer ?org ; c360:status c360:Active ;
+                    c360:endDate ?end . FILTER(?end < "2027-06-12"^^xsd:date) } AS ?endingSoon)
+
+  BIND(CONCAT(
+      IF(?openHighSR, "Open high-severity service request. ", ""),
+      IF(?paidLate || ?overdue, "Late or overdue payment. ", ""),
+      IF(?endingSoon, "Subscription ends within six months. ", "")) AS ?why)
+  BIND(IF(?why = "", "No", "Yes") AS ?needsCall)
+  BIND(IF(?why = "", "Healthy: active subscription, paid on time, no open high-severity requests.", ?why) AS ?reasons)
+
+  OPTIONAL {
+    ?rel c360:contactOf ?org ; c360:contact ?person ; c360:hasContactPoint ?cp .
+    ?person c360:fullName ?name .
+    ?cp a ?cpType ; c360:value ?val ; c360:hasPreference ?pref .
+    ?cpType rdfs:subClassOf c360:ContactPoint ; rdfs:label ?channel .
+    ?pref c360:purpose c360:Marketing ; c360:consentStatus c360:OptIn .
+  }
+  BIND(IF(?needsCall = "Yes", COALESCE(?name, "No contact with an OK channel"), "") AS ?callWho)
+  BIND(IF(?needsCall = "Yes" && BOUND(?channel), CONCAT(?channel, " ", ?val), "") AS ?okChannel)
+}
+ORDER BY DESC(?needsCall) ?customer

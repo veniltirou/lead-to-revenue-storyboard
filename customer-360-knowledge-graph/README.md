@@ -13,7 +13,18 @@ It's the companion to a chapter in the [Oracle CX Storyboard Series](https://ven
 | Can our AI assistant email Ray a marketing message? | `queries/03-can-james-email-ray.rq`: walks person → role → channel → consent. Email: opted out. Phone: allowed. |
 | Is this an active customer, a churned one, or a lost prospect? | `queries/04-customer-status.rq`: one governed definition, written as a rule, for every team |
 | Any signs the customer might leave? | `queries/05-churn-signals.rq`: open SRs, late and overdue invoices, open opportunities |
+| **Across all my customers, who needs a call this week, and how do I reach them?** | `queries/06-who-needs-a-call.rq`: picks Route 66 (open high-severity SR, late payment; call Ray on his phone) and leaves Berkley Automobiles out (healthy) |
 | Is the data good enough to trust? | `shapes.ttl`: eight SHACL rules. One real problem is planted for you to find. |
+
+## Why a graph, when Oracle already has a customer 360?
+
+Oracle Sales already gives a salesperson a customer 360 **for one account**. The Redwood account page shows contacts, each phone and email's OK or Do Not preference, open service requests, assets, and (once linked to the back office) orders, subscription products and invoices.
+
+This graph does three things that page isn't built for:
+
+1. **Questions across all customers.** "Who needs a call this week?" means checking every account. Query 6 answers it in one go.
+2. **Data from more than one system, with one agreed meaning.** "Needs a call" joins Sales, Service, Subscription and Billing data, using one definition every team signs up to, written where a machine can use it.
+3. **Answers an AI assistant can explain.** The assistant doesn't guess. It follows the graph and can say why: "open high-severity SR, late payment, Ray prefers phone."
 
 ## Run it
 
@@ -117,17 +128,24 @@ Each exercise is a small edit to `data.ttl`, then `python run.py` again. All fou
    Validation now says *every rule passed*.
 2. **Break a confidence score.** Change `c360:confidence 90` to `120`. SHACL rejects it (the range is 0 to 100).
 3. **Break a subscription.** Set SUB-1866's end date to `"2026-06-30"`, before its start. SHACL catches it.
-4. **Win back a customer.** Change Pikes Peak's subscription from `c360:Expired` to `c360:Active`. Query 4 moves them from *Churned customer* to *Active customer*, and Query 5 starts tracking their signals. No query was changed, only the data.
+4. **Win back a customer.** Change Pikes Peak's subscription from `c360:Expired` to `c360:Active`. Query 4 moves them from *Churned customer* to *Active customer*, and Queries 5 and 6 start tracking them. Query 6 even flags them for a call (their subscription's end date falls inside its six-month window) but finds no contact with an OK channel. No query was changed, only the data.
 
 ## What's Oracle, and what's my design
 
-| In this project | Basis |
+Checked against Oracle's documentation in December 2026.
+
+| In this project | Basis in Oracle Fusion |
 |---|---|
-| Parties (person, organization); a relationship that is itself a party; contact points; sites with bill-to and ship-to purposes | Oracle's Trading Community Architecture party model |
-| Contact preferences on a contact point | Oracle's Contact Preference object (a preference code saying whether a contact method may be used) |
-| Source system plus source system reference on each record | Oracle CDM source system management |
-| Survivorship: choose a master record, choose each attribute's value; source confidence per attribute from 0 to 100 | Oracle CDM survivorship rules and source system confidence |
-| The ontology itself, attribute decisions as nodes, SHACL rules, governed status definitions, churn signals, the agent consent query | **My own design**, built on those ideas. Not an Oracle feature. |
+| Organization and person parties; contacts; phone and email contact points; addresses with types such as bill-to and ship-to | Oracle's party model (Trading Community Architecture) and the Sales account and contact records |
+| A relationship that is itself a party (`ContactRelationship` as a node) | Oracle's Trading Community Architecture guide (E-Business Suite). Fusion inherits the party model. |
+| Contact preferences: OK, Do Not, or unknown (the default) | Oracle Sales contact preferences for calling and email |
+| Source system and source system reference on every record | Oracle CDM source system setup, for organization (account) and person (contact) data |
+| Survivorship: choose the master record, then each attribute's value; source confidence per source system **per attribute**, 0 to 100 (default 0) | Oracle CDM Set Master Record and Set Attribute Value rules ("Survivorship Rules") and Manage Source System Confidence |
+| Match scores of 92, 97 and 100 | Above Oracle's default matching score threshold of 90 (range 0 to 100) |
+| James as account owner, Jeff on the sales team | The account owner field and the Show Team command on the Redwood account record |
+| **The ontology, attribute decisions as nodes, SHACL rules, the status and "needs a call" definitions, the agent queries** | **My own design**, built on those ideas. Not an Oracle feature. |
+
+**One deliberate difference from Oracle.** In Oracle Sales, when a contact's preference is unknown you can still call or email them. This project's SHACL rule is stricter: a contact point with no recorded preference is flagged, and shouldn't be used for outreach until consent is captured. That's a policy choice (some companies require explicit consent), not Oracle's behaviour.
 
 Oracle Fusion stores this data in relational tables, not in a graph. This project shows how the same model reads as a graph, and what that makes possible.
 

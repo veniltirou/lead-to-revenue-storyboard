@@ -256,3 +256,44 @@ ex:opp-3355 a c360:Opportunity ;
     c360:status c360:Lost ;
     c360:winLossReason "Chose a lower-priced competitor" ;
     c360:amount 36000.00 .
+
+# A healthy active customer (from Chapter 7, One Machine, Order to Cash).
+# Active subscription, invoices paid on time, no open service requests,
+# so the "who needs a call" query should leave it out.
+ex:berkley a c360:Organization ;
+    c360:legalName "Berkley Automobiles" ;
+    c360:accountOwner ex:james .
+
+ex:rec-erp-bk a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-erp ;
+    c360:sourceReference "CUST-11208" ;
+    c360:resolvedInto ex:berkley ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 98 .
+
+ex:sub-2291 a c360:Subscription ;
+    c360:number "SUB-2291" ;
+    c360:forCustomer ex:berkley ;
+    c360:status c360:Active ;
+    c360:startDate "2026-01-11"^^xsd:date ;
+    c360:endDate "2028-01-10"^^xsd:date .
+
+ex:asset-bv51108 a c360:Asset ;
+    c360:serialNumber "BV-51108" ;
+    c360:title "BV-500 beverage machine" ;
+    c360:forCustomer ex:berkley ;
+    c360:coveredBy ex:sub-2291 .
+
+ex:inv-bk-nov a c360:Invoice ;
+    c360:number "INV-60219" ;
+    c360:forCustomer ex:berkley ;
+    c360:amount 450.00 ;
+    c360:dueDate "2026-11-11"^^xsd:date ;
+    c360:paidDate "2026-11-03"^^xsd:date .
+
+ex:inv-bk-dec a c360:Invoice ;
+    c360:number "INV-60362" ;
+    c360:forCustomer ex:berkley ;
+    c360:amount 450.00 ;
+    c360:dueDate "2026-12-11"^^xsd:date ;
+    c360:paidDate "2026-12-04"^^xsd:date .
