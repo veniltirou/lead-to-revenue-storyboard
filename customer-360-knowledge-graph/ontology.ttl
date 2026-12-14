@@ -1,0 +1,249 @@
+# Customer 360 ontology for the Oracle CX Storyboard Series
+# An ontology is the vocabulary: the kinds of things (classes) and the ways
+# they can connect (properties). It holds no customers. Those live in data.ttl.
+#
+# Design note: this ontology is modelled on Oracle Fusion's party model
+# (Trading Community Architecture) and Customer Data Management concepts,
+# but it is the author's own design. It is not an Oracle product feature.
+
+@prefix c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360>
+    a owl:Ontology ;
+    rdfs:label "Customer 360 ontology (ABC Corporation)" ;
+    rdfs:comment "Party, contact, consent, lineage and activity classes for a customer knowledge graph." .
+
+# ---------------------------------------------------------------------------
+# 1. Parties: who the customer is
+# ---------------------------------------------------------------------------
+
+c360:Party a owl:Class ;
+    rdfs:label "Party" ;
+    rdfs:comment "Anything that can enter into a business relationship: a person or an organization." .
+
+c360:Organization a owl:Class ;
+    rdfs:subClassOf c360:Party ;
+    rdfs:label "Organization" .
+
+c360:Person a owl:Class ;
+    rdfs:subClassOf c360:Party ;
+    rdfs:label "Person" .
+
+c360:legalName a owl:DatatypeProperty ;
+    rdfs:domain c360:Organization ;
+    rdfs:range xsd:string ;
+    rdfs:label "legal name" .
+
+c360:fullName a owl:DatatypeProperty ;
+    rdfs:domain c360:Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "full name" .
+
+c360:parentOrganization a owl:ObjectProperty ;
+    rdfs:domain c360:Organization ;
+    rdfs:range c360:Organization ;
+    rdfs:label "parent organization" .
+
+# ---------------------------------------------------------------------------
+# 2. The contact relationship is a node, not just a line
+#    "Ray as himself" is a Person. "Ray as Route 66's general manager" is a
+#    ContactRelationship. Business contact points hang off the relationship,
+#    so his work email belongs to his role, not to Ray the person.
+# ---------------------------------------------------------------------------
+
+c360:ContactRelationship a owl:Class ;
+    rdfs:label "Contact relationship" ;
+    rdfs:comment "A person's role at an organization, modelled as its own node so it can carry contact points, a job title and a primary flag." .
+
+c360:contact a owl:ObjectProperty ;
+    rdfs:domain c360:ContactRelationship ;
+    rdfs:range c360:Person ;
+    rdfs:label "contact (the person)" .
+
+c360:contactOf a owl:ObjectProperty ;
+    rdfs:domain c360:ContactRelationship ;
+    rdfs:range c360:Organization ;
+    rdfs:label "contact of (the organization)" .
+
+c360:jobTitle a owl:DatatypeProperty ;
+    rdfs:domain c360:ContactRelationship ;
+    rdfs:range xsd:string .
+
+c360:atSite a owl:ObjectProperty ;
+    rdfs:domain c360:ContactRelationship ;
+    rdfs:range c360:Site ;
+    rdfs:label "works at site" .
+
+c360:isPrimaryContact a owl:DatatypeProperty ;
+    rdfs:domain c360:ContactRelationship ;
+    rdfs:range xsd:boolean .
+
+# ---------------------------------------------------------------------------
+# 3. Contact points and consent
+# ---------------------------------------------------------------------------
+
+c360:ContactPoint a owl:Class ;
+    rdfs:label "Contact point" ;
+    rdfs:comment "A means of contact: an email address or a phone number." .
+
+c360:EmailContactPoint a owl:Class ; rdfs:subClassOf c360:ContactPoint ; rdfs:label "Email" .
+c360:PhoneContactPoint a owl:Class ; rdfs:subClassOf c360:ContactPoint ; rdfs:label "Phone" .
+
+c360:hasContactPoint a owl:ObjectProperty ;
+    rdfs:range c360:ContactPoint ;
+    rdfs:comment "From a Party or a ContactRelationship to a contact point." .
+
+c360:value a owl:DatatypeProperty ;
+    rdfs:domain c360:ContactPoint ;
+    rdfs:range xsd:string .
+
+c360:ContactPreference a owl:Class ;
+    rdfs:label "Contact preference" ;
+    rdfs:comment "Consent for one contact point and one purpose: may we use it, yes or no." .
+
+c360:hasPreference a owl:ObjectProperty ;
+    rdfs:domain c360:ContactPoint ;
+    rdfs:range c360:ContactPreference .
+
+c360:purpose a owl:ObjectProperty ;
+    rdfs:domain c360:ContactPreference ;
+    rdfs:range skos:Concept .
+
+c360:consentStatus a owl:ObjectProperty ;
+    rdfs:domain c360:ContactPreference ;
+    rdfs:range skos:Concept .
+
+c360:Marketing a skos:Concept ; skos:prefLabel "Marketing" .
+c360:Service   a skos:Concept ; skos:prefLabel "Service" .
+c360:OptIn     a skos:Concept ; skos:prefLabel "Opted in" .
+c360:OptOut    a skos:Concept ; skos:prefLabel "Opted out" .
+
+# ---------------------------------------------------------------------------
+# 4. Sites and their purposes (bill-to, ship-to, sell-to)
+# ---------------------------------------------------------------------------
+
+c360:Site a owl:Class ;
+    rdfs:label "Site" ;
+    rdfs:comment "An address where the organization does business (a party site)." .
+
+c360:hasSite a owl:ObjectProperty ;
+    rdfs:domain c360:Organization ;
+    rdfs:range c360:Site .
+
+c360:siteName a owl:DatatypeProperty ; rdfs:domain c360:Site ; rdfs:range xsd:string .
+c360:address  a owl:DatatypeProperty ; rdfs:domain c360:Site ; rdfs:range xsd:string .
+
+c360:sitePurpose a owl:ObjectProperty ;
+    rdfs:domain c360:Site ;
+    rdfs:range skos:Concept .
+
+c360:BillTo a skos:Concept ; skos:prefLabel "Bill-to" .
+c360:ShipTo a skos:Concept ; skos:prefLabel "Ship-to" .
+c360:SellTo a skos:Concept ; skos:prefLabel "Sell-to" .
+
+# ---------------------------------------------------------------------------
+# 5. Identifiers
+# ---------------------------------------------------------------------------
+
+c360:Identifier a owl:Class ; rdfs:label "Identifier" .
+
+c360:hasIdentifier a owl:ObjectProperty ;
+    rdfs:domain c360:Party ;
+    rdfs:range c360:Identifier .
+
+c360:identifierType  a owl:ObjectProperty ; rdfs:domain c360:Identifier ; rdfs:range skos:Concept .
+c360:identifierValue a owl:DatatypeProperty ; rdfs:domain c360:Identifier ; rdfs:range xsd:string .
+
+c360:DUNS  a skos:Concept ; skos:prefLabel "D-U-N-S number" .
+c360:TaxID a skos:Concept ; skos:prefLabel "Tax ID" .
+
+# ---------------------------------------------------------------------------
+# 6. Lineage: where the golden record came from
+#    Every golden record points back to the source records it was resolved
+#    from, and every surviving attribute records which source won and why.
+# ---------------------------------------------------------------------------
+
+c360:SourceSystem a owl:Class ;
+    rdfs:label "Source system" .
+
+c360:SourceRecord a owl:Class ;
+    rdfs:label "Source record" ;
+    rdfs:comment "One copy of the customer as it arrived from one source system." .
+
+c360:fromSourceSystem a owl:ObjectProperty ;
+    rdfs:domain c360:SourceRecord ;
+    rdfs:range c360:SourceSystem .
+
+c360:sourceReference a owl:DatatypeProperty ;
+    rdfs:domain c360:SourceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The record's own ID inside its source system." .
+
+c360:resolvedInto a owl:ObjectProperty ;
+    rdfs:domain c360:SourceRecord ;
+    rdfs:range c360:Party ;
+    rdfs:comment "This source record was matched and merged into this golden record." .
+
+c360:matchRule  a owl:DatatypeProperty ; rdfs:domain c360:SourceRecord ; rdfs:range xsd:string .
+c360:matchScore a owl:DatatypeProperty ; rdfs:domain c360:SourceRecord ; rdfs:range xsd:integer .
+
+c360:AttributeDecision a owl:Class ;
+    rdfs:label "Attribute decision" ;
+    rdfs:comment "Survivorship result for one attribute of one golden record: the value kept, where it came from, and its source confidence (0 to 100)." .
+
+c360:forRecord      a owl:ObjectProperty   ; rdfs:domain c360:AttributeDecision ; rdfs:range c360:Party .
+c360:attributeName  a owl:DatatypeProperty ; rdfs:domain c360:AttributeDecision ; rdfs:range xsd:string .
+c360:survivingValue a owl:DatatypeProperty ; rdfs:domain c360:AttributeDecision ; rdfs:range xsd:string .
+c360:wonFrom        a owl:ObjectProperty   ; rdfs:domain c360:AttributeDecision ; rdfs:range c360:SourceRecord .
+c360:confidence     a owl:DatatypeProperty ; rdfs:domain c360:AttributeDecision ; rdfs:range xsd:integer .
+
+# ---------------------------------------------------------------------------
+# 7. Activity around the customer (transactions, not master data)
+# ---------------------------------------------------------------------------
+
+c360:Employee a owl:Class ; rdfs:subClassOf c360:Person ; rdfs:label "ABC employee" .
+
+c360:accountOwner    a owl:ObjectProperty ; rdfs:domain c360:Organization ; rdfs:range c360:Employee .
+c360:salesTeamMember a owl:ObjectProperty ; rdfs:domain c360:Organization ; rdfs:range c360:Employee .
+
+c360:Opportunity a owl:Class ; rdfs:label "Opportunity" .
+c360:Subscription a owl:Class ; rdfs:label "Subscription" .
+c360:Asset a owl:Class ; rdfs:label "Asset (installed machine)" .
+c360:ServiceRequest a owl:Class ; rdfs:label "Service request" .
+c360:Invoice a owl:Class ; rdfs:label "Invoice" .
+
+c360:forCustomer a owl:ObjectProperty ;
+    rdfs:range c360:Organization ;
+    rdfs:comment "Links any activity record to the customer it belongs to." .
+
+c360:forSite      a owl:ObjectProperty ; rdfs:range c360:Site .
+c360:coveredBy    a owl:ObjectProperty ; rdfs:domain c360:Asset ; rdfs:range c360:Subscription .
+c360:aboutAsset   a owl:ObjectProperty ; rdfs:domain c360:ServiceRequest ; rdfs:range c360:Asset .
+
+c360:number        a owl:DatatypeProperty ; rdfs:range xsd:string .
+c360:title         a owl:DatatypeProperty ; rdfs:range xsd:string .
+c360:status        a owl:ObjectProperty   ; rdfs:range skos:Concept .
+c360:amount        a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+c360:startDate     a owl:DatatypeProperty ; rdfs:range xsd:date .
+c360:endDate       a owl:DatatypeProperty ; rdfs:range xsd:date .
+c360:openedDate    a owl:DatatypeProperty ; rdfs:range xsd:date .
+c360:dueDate       a owl:DatatypeProperty ; rdfs:range xsd:date .
+c360:paidDate      a owl:DatatypeProperty ; rdfs:range xsd:date .
+c360:severity      a owl:ObjectProperty   ; rdfs:range skos:Concept .
+c360:winLossReason a owl:DatatypeProperty ; rdfs:range xsd:string .
+c360:serialNumber  a owl:DatatypeProperty ; rdfs:domain c360:Asset ; rdfs:range xsd:string .
+
+c360:Open    a skos:Concept ; skos:prefLabel "Open" .
+c360:Closed  a skos:Concept ; skos:prefLabel "Closed" .
+c360:Won     a skos:Concept ; skos:prefLabel "Won" .
+c360:Lost    a skos:Concept ; skos:prefLabel "Lost" .
+c360:Active  a skos:Concept ; skos:prefLabel "Active" .
+c360:Expired a skos:Concept ; skos:prefLabel "Expired" .
+c360:High    a skos:Concept ; skos:prefLabel "High" .
+c360:Medium  a skos:Concept ; skos:prefLabel "Medium" .
+c360:Low     a skos:Concept ; skos:prefLabel "Low" .

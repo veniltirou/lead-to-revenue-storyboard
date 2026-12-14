@@ -1,0 +1,308 @@
+# Sample data: ABC Corporation's customers, described with the c360 ontology.
+# Everything here is fictional (ABC Corporation and its customers are the
+# storyboard series' invented companies). Identifiers, emails (.example) and
+# phone numbers (555) are deliberately fake.
+#
+# The data has ONE deliberate problem for SHACL to find. See the README.
+
+@prefix c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#> .
+@prefix ex:   <https://veniltirou.github.io/lead-to-revenue-storyboard/data/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ===========================================================================
+# Route 66 Automobiles: the golden record
+# ===========================================================================
+
+ex:route66 a c360:Organization ;
+    c360:legalName "Route 66 Automobiles, Inc." ;
+    c360:hasIdentifier ex:route66-duns ;
+    c360:hasSite ex:route66-hq , ex:route66-lakewood ;
+    c360:accountOwner ex:james ;
+    c360:salesTeamMember ex:jeff .
+
+ex:route66-duns a c360:Identifier ;
+    c360:identifierType c360:DUNS ;
+    c360:identifierValue "000066066" .
+
+# Sites and their purposes
+ex:route66-hq a c360:Site ;
+    c360:siteName "Head office" ;
+    c360:address "Denver, CO" ;
+    c360:sitePurpose c360:BillTo .
+
+ex:route66-lakewood a c360:Site ;
+    c360:siteName "Lakewood showroom" ;
+    c360:address "West Colfax Avenue, Lakewood, CO" ;
+    c360:sitePurpose c360:SellTo , c360:ShipTo .
+
+# ---------------------------------------------------------------------------
+# Lineage: three source records were matched and merged into ex:route66
+# ---------------------------------------------------------------------------
+
+ex:src-crm a c360:SourceSystem ;
+    c360:title "Legacy CRM" .
+ex:src-erp a c360:SourceSystem ;
+    c360:title "ERP billing" .
+ex:src-dnb a c360:SourceSystem ;
+    c360:title "Dun & Bradstreet" .
+
+ex:rec-crm-r66 a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-crm ;
+    c360:sourceReference "R66-0042" ;
+    c360:legalName "Route 66 Autos" ;
+    c360:resolvedInto ex:route66 ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 92 .
+
+ex:rec-erp-r66 a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-erp ;
+    c360:sourceReference "CUST-10442" ;
+    c360:legalName "Route 66 Automobiles Inc" ;
+    c360:resolvedInto ex:route66 ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 97 .
+
+ex:rec-dnb-r66 a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-dnb ;
+    c360:sourceReference "DNB-000066066" ;
+    c360:legalName "Route 66 Automobiles, Inc." ;
+    c360:resolvedInto ex:route66 ;
+    c360:matchRule "D-U-N-S number" ;
+    c360:matchScore 100 .
+
+# Survivorship: which source won each attribute, and with what confidence
+ex:decision-r66-name a c360:AttributeDecision ;
+    c360:forRecord ex:route66 ;
+    c360:attributeName "legalName" ;
+    c360:survivingValue "Route 66 Automobiles, Inc." ;
+    c360:wonFrom ex:rec-dnb-r66 ;
+    c360:confidence 95 .
+
+# Addresses and contacts are not decided by confidence scores: in an Oracle CDM
+# merge they move over from the duplicates to the golden record.
+ex:decision-r66-phone a c360:AttributeDecision ;
+    c360:forRecord ex:route66 ;
+    c360:attributeName "mainPhone" ;
+    c360:survivingValue "303-555-0100" ;
+    c360:wonFrom ex:rec-erp-r66 ;
+    c360:confidence 90 .
+
+# ---------------------------------------------------------------------------
+# People and their roles
+# ---------------------------------------------------------------------------
+
+ex:ray a c360:Person ;
+    c360:fullName "Ray Castillo" .
+
+ex:ray-at-route66 a c360:ContactRelationship ;
+    c360:contact ex:ray ;
+    c360:contactOf ex:route66 ;
+    c360:jobTitle "General Manager" ;
+    c360:atSite ex:route66-lakewood ;
+    c360:isPrimaryContact true ;
+    c360:hasContactPoint ex:ray-email , ex:ray-phone .
+
+ex:ray-email a c360:EmailContactPoint ;
+    c360:value "ray.castillo@route66autos.example" ;
+    c360:hasPreference ex:ray-email-mkt , ex:ray-email-svc .
+
+ex:ray-email-mkt a c360:ContactPreference ;
+    c360:purpose c360:Marketing ;
+    c360:consentStatus c360:OptOut .
+
+ex:ray-email-svc a c360:ContactPreference ;
+    c360:purpose c360:Service ;
+    c360:consentStatus c360:OptIn .
+
+ex:ray-phone a c360:PhoneContactPoint ;
+    c360:value "303-555-0166" ;
+    c360:hasPreference ex:ray-phone-mkt .
+
+ex:ray-phone-mkt a c360:ContactPreference ;
+    c360:purpose c360:Marketing ;
+    c360:consentStatus c360:OptIn .
+
+ex:marcus a c360:Person ;
+    c360:fullName "Marcus Bell" .
+
+ex:marcus-at-route66 a c360:ContactRelationship ;
+    c360:contact ex:marcus ;
+    c360:contactOf ex:route66 ;
+    c360:jobTitle "Service Manager" ;
+    c360:atSite ex:route66-lakewood ;
+    c360:isPrimaryContact false ;
+    c360:hasContactPoint ex:marcus-email .
+
+# Imported from the legacy CRM with no consent captured. SHACL will flag it.
+ex:marcus-email a c360:EmailContactPoint ;
+    c360:value "marcus.bell@route66autos.example" .
+
+# ABC Corporation's own people
+ex:james a c360:Employee ;
+    c360:fullName "James" ;
+    c360:jobTitle "Sales Representative" .
+
+ex:jeff a c360:Employee ;
+    c360:fullName "Jeff" ;
+    c360:jobTitle "Multi-site Solutions Specialist" .
+
+# ---------------------------------------------------------------------------
+# Activity around Route 66
+# ---------------------------------------------------------------------------
+
+ex:opp-3301 a c360:Opportunity ;
+    c360:number "OPP-3301" ;
+    c360:title "Vending across eleven sites" ;
+    c360:forCustomer ex:route66 ;
+    c360:status c360:Won ;
+    c360:amount 150000.00 .
+
+ex:opp-3480 a c360:Opportunity ;
+    c360:number "OPP-3480" ;
+    c360:title "Lakewood premium beverage upgrade" ;
+    c360:forCustomer ex:route66 ;
+    c360:status c360:Open ;
+    c360:amount 4500.00 .
+
+ex:sub-1866 a c360:Subscription ;
+    c360:number "SUB-1866" ;
+    c360:forCustomer ex:route66 ;
+    c360:status c360:Active ;
+    c360:startDate "2026-07-01"^^xsd:date ;
+    c360:endDate "2028-06-30"^^xsd:date .
+
+ex:asset-bv66101 a c360:Asset ;
+    c360:serialNumber "BV-66101" ;
+    c360:title "Classic Beverage machine" ;
+    c360:forCustomer ex:route66 ;
+    c360:forSite ex:route66-lakewood ;
+    c360:coveredBy ex:sub-1866 .
+
+ex:sr-2041 a c360:ServiceRequest ;
+    c360:number "SR-2041" ;
+    c360:title "Machine not cooling" ;
+    c360:forCustomer ex:route66 ;
+    c360:aboutAsset ex:asset-bv66101 ;
+    c360:status c360:Open ;
+    c360:severity c360:High ;
+    c360:openedDate "2026-12-08"^^xsd:date .
+
+ex:sr-1987 a c360:ServiceRequest ;
+    c360:number "SR-1987" ;
+    c360:title "Card reader declined payments" ;
+    c360:forCustomer ex:route66 ;
+    c360:aboutAsset ex:asset-bv66101 ;
+    c360:status c360:Closed ;
+    c360:severity c360:Low ;
+    c360:openedDate "2026-09-14"^^xsd:date .
+
+ex:inv-r66-oct a c360:Invoice ;
+    c360:number "INV-60110" ;
+    c360:forCustomer ex:route66 ;
+    c360:amount 6250.00 ;
+    c360:dueDate "2026-10-10"^^xsd:date ;
+    c360:paidDate "2026-10-08"^^xsd:date .
+
+ex:inv-r66-nov a c360:Invoice ;
+    c360:number "INV-60234" ;
+    c360:forCustomer ex:route66 ;
+    c360:amount 6250.00 ;
+    c360:dueDate "2026-11-10"^^xsd:date ;
+    c360:paidDate "2026-11-28"^^xsd:date .
+
+ex:inv-r66-dec a c360:Invoice ;
+    c360:number "INV-60371" ;
+    c360:forCustomer ex:route66 ;
+    c360:amount 6250.00 ;
+    c360:dueDate "2026-12-10"^^xsd:date .
+
+# ===========================================================================
+# Two more organizations, so the governed definitions have something to tell apart
+# ===========================================================================
+
+# A churned customer: had a subscription, it expired, nothing active now.
+ex:pikespeak a c360:Organization ;
+    c360:legalName "Pikes Peak Auto Group" ;
+    c360:accountOwner ex:james .
+
+ex:rec-erp-pp a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-erp ;
+    c360:sourceReference "CUST-09877" ;
+    c360:resolvedInto ex:pikespeak ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 99 .
+
+ex:sub-1702 a c360:Subscription ;
+    c360:number "SUB-1702" ;
+    c360:forCustomer ex:pikespeak ;
+    c360:status c360:Expired ;
+    c360:startDate "2024-10-01"^^xsd:date ;
+    c360:endDate "2026-09-30"^^xsd:date .
+
+# A lost prospect: never a customer. The deal was lost. This is NOT churn.
+ex:mesaridge a c360:Organization ;
+    c360:legalName "Mesa Ridge Motors" ;
+    c360:accountOwner ex:james .
+
+ex:rec-crm-mr a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-crm ;
+    c360:sourceReference "MR-0117" ;
+    c360:resolvedInto ex:mesaridge ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 95 .
+
+ex:opp-3355 a c360:Opportunity ;
+    c360:number "OPP-3355" ;
+    c360:title "Showroom vending" ;
+    c360:forCustomer ex:mesaridge ;
+    c360:status c360:Lost ;
+    c360:winLossReason "Chose a lower-priced competitor" ;
+    c360:amount 36000.00 .
+
+# A healthy active customer (from Chapter 7, One Machine, Order to Cash).
+# Active subscription, invoices paid on time, no open service requests,
+# so the "who needs a call" query should leave it out.
+ex:berkley a c360:Organization ;
+    c360:legalName "Berkley Automobiles" ;
+    c360:hasSite ex:berkley-site ;
+    c360:accountOwner ex:james .
+
+ex:berkley-site a c360:Site ;
+    c360:siteName "Berkley dealership" ;
+    c360:address "Berkley, CO" ;
+    c360:sitePurpose c360:BillTo , c360:ShipTo .
+
+ex:rec-erp-bk a c360:SourceRecord ;
+    c360:fromSourceSystem ex:src-erp ;
+    c360:sourceReference "CUST-11208" ;
+    c360:resolvedInto ex:berkley ;
+    c360:matchRule "Organization name + address" ;
+    c360:matchScore 98 .
+
+ex:sub-2291 a c360:Subscription ;
+    c360:number "SUB-2291" ;
+    c360:forCustomer ex:berkley ;
+    c360:status c360:Active ;
+    c360:startDate "2026-01-11"^^xsd:date ;
+    c360:endDate "2028-01-10"^^xsd:date .
+
+ex:asset-bv51108 a c360:Asset ;
+    c360:serialNumber "BV-51108" ;
+    c360:title "BV-500 beverage machine" ;
+    c360:forCustomer ex:berkley ;
+    c360:forSite ex:berkley-site ;
+    c360:coveredBy ex:sub-2291 .
+
+ex:inv-bk-nov a c360:Invoice ;
+    c360:number "INV-60219" ;
+    c360:forCustomer ex:berkley ;
+    c360:amount 450.00 ;
+    c360:dueDate "2026-11-11"^^xsd:date ;
+    c360:paidDate "2026-11-03"^^xsd:date .
+
+ex:inv-bk-dec a c360:Invoice ;
+    c360:number "INV-60362" ;
+    c360:forCustomer ex:berkley ;
+    c360:amount 450.00 ;
+    c360:dueDate "2026-12-11"^^xsd:date ;
+    c360:paidDate "2026-12-04"^^xsd:date .

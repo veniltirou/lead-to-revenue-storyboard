@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8: Customer 360 as a Knowledge Graph | Oracle CX Storyboard Series</title>
+  <meta name="description" content="How a knowledge graph tells a sales rep who to call and why: survivorship and the golden record in Oracle Customer Data Management, the Oracle Fusion Sales account page as a customer 360, and an ontology, SHACL quality rules and SPARQL across every customer.">
+  <meta name="author" content="Venil Tirou">
+  <!-- Open Graph / LinkedIn preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Oracle CX Storyboard Series">
+  <meta property="og:title" content="Customer 360 as a Knowledge Graph">
+  <meta property="og:description" content="How a knowledge graph tells a sales rep who to call and why: survivorship and the golden record in Oracle Customer Data Management, the Oracle Fusion Sales account page as a customer 360, and an ontology, SHACL quality rules and SPARQL across every customer.">
+  <meta property="og:url" content="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/">
+  <meta property="og:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/Scene14.png">
+  <meta property="og:image:alt" content="The AI assistant checks the needs-a-call rule against every customer's graph and recommends calling Ray at Route 66 by phone">
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Customer 360 as a Knowledge Graph">
+  <meta name="twitter:description" content="How a knowledge graph tells a sales rep who to call and why: survivorship and the golden record in Oracle Customer Data Management, the Oracle Fusion Sales account page as a customer 360, and an ontology, SHACL quality rules and SPARQL across every customer.">
+  <meta name="twitter:image" content="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/Scene14.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: #1a1a2e;
+      color: #ccc;
+      padding: 30px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar .logo {
+      padding: 0 20px 24px 20px;
+      border-bottom: 1px solid #333;
+      margin-bottom: 20px;
+    }
+    .sidebar .logo h2 { color: #ff6b2b; font-size: 1em; line-height: 1.5; }
+    .sidebar .logo p { color: #888; font-size: 0.78em; margin-top: 6px; }
+    .sidebar ul { list-style: none; }
+    .sidebar ul .section-label {
+      color: #ff9a5c;
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      padding: 18px 20px 7px 20px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(255,155,92,0.22);
+    }
+    .sidebar ul .section-label:first-of-type {
+      border-top: none;
+      margin-top: 0;
+    }
+    .sidebar ul li a {
+      display: block;
+      padding: 9px 20px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.88em;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .sidebar ul li a:hover {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .sidebar ul li a.active {
+      background-color: #2a2a4a;
+      color: #ff6b2b;
+      border-left: 3px solid #ff6b2b;
+    }
+    .main {
+      margin-left: 280px;
+      padding: 40px 50px;
+      flex: 1;
+      max-width: 900px;
+    }
+    .chapter-header { margin-bottom: 30px; }
+    .chapter-header .chapter-label {
+      font-size: 0.8em;
+      color: #ff6b2b;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .chapter-header h1 { color: #c74b00; font-size: 1.8em; margin-bottom: 10px; }
+    .chapter-header p { color: #555; line-height: 1.7; }
+    .scenario-box {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.95em;
+      line-height: 1.7;
+      color: #444;
+    }
+    .characters-box {
+      background-color: #f0f4ff;
+      border-left: 4px solid #3a5bd9;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 0.92em;
+      line-height: 1.8;
+      color: #444;
+    }
+    .characters-box h3 {
+      color: #3a5bd9;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #333;
+      font-size: 1.15em;
+      margin: 36px 0 16px 0;
+      border-bottom: 2px solid #ff6b2b;
+      padding-bottom: 8px;
+    }
+    .storyboard {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 28px 0;
+    }
+    .storyboard h3 {
+      color: #c74b00;
+      font-size: 1.05em;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .storyboard img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .storyboard .tip {
+      font-style: italic;
+      color: #999;
+      font-size: 0.85em;
+      margin: 6px 0 14px 0;
+    }
+    .storyboard .what-it-shows {
+      background-color: #fff8f0;
+      border-left: 4px solid #c74b00;
+      padding: 12px 16px;
+      font-size: 0.92em;
+      line-height: 1.7;
+      color: #444;
+      border-radius: 0 4px 4px 0;
+    }
+    .storyboard .what-it-shows strong { color: #c74b00; }
+    table.concepts {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px 0;
+      font-size: 0.9em;
+    }
+    table.concepts th, table.concepts td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    table.concepts th {
+      background-color: #fff8f0;
+      color: #c74b00;
+      border-bottom: 2px solid #ff6b2b;
+    }
+    table.concepts td.panelref {
+      white-space: nowrap;
+      color: #999;
+    }
+
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 2px solid #eee;
+      gap: 16px;
+    }
+    .chapter-nav a {
+      display: block;
+      padding: 16px 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      transition: all 0.2s;
+      flex: 1;
+    }
+    .chapter-nav a:hover {
+      border-color: #ff6b2b;
+      box-shadow: 0 2px 8px rgba(199,75,0,0.15);
+    }
+    .chapter-nav .prev { text-align: left; }
+    .chapter-nav .next { text-align: right; }
+    .chapter-nav .nav-label {
+      font-size: 0.75em;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .chapter-nav .nav-title {
+      font-weight: bold;
+      color: #c74b00;
+      font-size: 0.95em;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 0.82em;
+      color: #999;
+    }
+    .footer a { color: #c74b00; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://veniltirou.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <link rel="canonical" href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Article",
+    "LearningResource"
+   ],
+   "@id": "https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/",
+   "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/",
+   "headline": "Customer 360 as a Knowledge Graph",
+   "name": "Customer 360 as a Knowledge Graph",
+   "description": "How a knowledge graph tells a sales rep who to call and why: survivorship and the golden record in Oracle Customer Data Management, the Oracle Fusion Sales account page as a customer 360, and an ontology, SHACL quality rules and SPARQL across every customer.",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   },
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "educationalLevel": "Beginner",
+   "learningResourceType": "Illustrated storyboard",
+   "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "Oracle CX Storyboard Series",
+    "url": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+   },
+   "dateModified": "2026-12-13",
+   "image": "https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/Scene14.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Oracle CX Storyboard Series",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/docs/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Customer 360 as a Knowledge Graph",
+     "item": "https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Oracle Fusion Sales have a customer 360 screen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not a separate screen with that name. The account page is the 360 view of one customer: panels for contacts, service requests, assets and more, and, once the account is linked to its financial customer, orders, subscription products and invoices. Which panels appear depends on the setup."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is survivorship in Oracle Customer Data Management?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The rules that decide what the merged golden record keeps when duplicates are merged. Set Master Record rules pick which record survives; Set Attribute Value rules pick the best value for each detail, often by source system confidence: a score from 0 to 100 that says how much each source is trusted for each attribute."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does a knowledge graph add on top of Oracle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It connects every customer using one shared dictionary (an ontology), checks the data with quality rules (SHACL), and lets one question run across all customers at once (SPARQL). In this chapter that graph is the author's own design built on Oracle's data, not an Oracle feature."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Customer 360 as a Knowledge Graph",
+   "description": "A 9-minute narrated storyboard: survivorship and the golden record, the Oracle Fusion Sales account page, and a knowledge graph that lets an AI assistant tell a sales rep who to call and why.",
+   "thumbnailUrl": "https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph-poster.jpg",
+   "uploadDate": "2026-12-13T00:00:00-07:00",
+   "duration": "PT8M35S",
+   "contentUrl": "https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph.mp4",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "name": "Venil Tirou",
+    "url": "https://www.linkedin.com/in/veniltirou"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo">
+      <h2>Oracle CX Storyboard Series</h2>
+    </div>
+    <ul>
+                  <li class="section-label">Getting Started</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        🗺️ Start Here: Site Map</a></li>
+      <li class="section-label">eLearning Videos</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/">
+        🎬 RMA, Loaner &amp; Depot Repair (6 min)</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/#knowledge-articles">
+        🎬 Knowledge Articles (6 min)</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/#customer-360-knowledge-graph">
+        🎬 Customer 360 Knowledge Graph (9 min)</a></li>
+      <li class="section-label">Foundation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/abc-world/">
+        The World of ABC Corporation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-data-management/">
+        Customer Data Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-force-automation-one-day/">
+        A Day in Sales Force Automation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/sales-performance-management/">
+        Sales Performance Management: The Landscape</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-overview/">
+        Incentive Compensation: The Big Picture</a></li>
+      <li class="section-label">Chapters</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/">
+        1. Lead-to-Revenue Overview</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/subscription-management/">
+        2. Subscription Management</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/incentive-compensation/">
+        3. Incentive Compensation</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/commerce-mile-high/">
+        4. Oracle Commerce: Mile High City Bank</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/rma-loaner-repair/">
+        5. Fusion Service: RMA, Loaner &amp; Depot Repair</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/knowledge-articles/">
+        6. Fusion Service: Knowledge Articles</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/">
+        7. Order to Cash: Berkley Automobiles</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/" class="active">
+        8. Customer 360 as a Knowledge Graph</a></li>
+      <li class="section-label">Advanced · Subscription Management</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/usage-billing-deep-dive/">
+        S1. Usage Billing: Allowance, Rollover &amp; Overage</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/compound-amendment-deep-dive/">
+        S2. The Compound Mid-Term Amendment</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/renewal-promotion-deep-dive/">
+        S3. The Anniversary Renewal Promotion</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/quote-to-cash/">
+        S4. Quote-to-Cash Across Oracle Fusion</a></li>
+      <li class="section-label">Advanced · Incentive Compensation</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/route66-three-credits/">
+        I1. One Deal, Three Credits: The Route 66 Story</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/payment-not-final/">
+        I2. When the Payment Isn't Final</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/disputes/">
+        I3. When the Rep Says the Number Is Wrong: Disputes</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-three-transactions/">
+        I4. Three Transactions, One Paycheck</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/leila-runway/">
+        I5. Leila's Nine-Month Runway</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-earnings/">
+        I6. From Order to Earnings</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/five-questions-before-payday/">
+        I7. Five Questions Before Payday</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/when-the-cash-arrives/">
+        I8. When the Cash Arrives</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/interpolated-rate/">
+        I9. Quick Take: Why $5,000 Pays $90</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/one-deal-two-branches/">
+        I10. One Deal, Two Branches</a></li>
+      <li class="section-label">Integrations</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-integrations/">
+        G1. Oracle Integration Cloud</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/friday-debrief/">
+        G2. The Friday Debrief</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-under-the-hood/">
+        G3. OIC Under the Hood</a></li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/oic-replenishment-one-off/">
+        G4. The One-Off: Hilltop Replenishment</a></li>
+      <li class="section-label">Reference</li>
+      <li><a href="https://veniltirou.github.io/lead-to-revenue-storyboard/ic-reference/">
+        Incentive Compensation: Setup &amp; Data Reference</a></li>
+      <li class="section-label">Connect</li>
+      <li><a href="https://www.linkedin.com/in/veniltirou" target="_blank">
+        🔗 LinkedIn Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="chapter-header">
+      <div class="chapter-label">Chapter 8</div>
+      <h1 style="margin:0;">Customer 360 as a Knowledge Graph</h1>
+      <p>Every morning James asks ABC's AI assistant one question: which
+      customers need a call today, who should I contact, and why? This chapter
+      shows how the answer is built. Dana keeps one trusted record for every
+      customer in Oracle Customer Data Management. Oracle Fusion Sales shows
+      that record as a 360 view of one customer. Nina connects every customer
+      into a knowledge graph, so the assistant can check them all at once and
+      explain its answer.</p>
+    </div>
+
+    <div class="quick-answer" style="border:2px solid #1f7a7a;background:#eef8f7;border-radius:8px;padding:14px 18px;margin:16px 0;">
+      <div style="font-weight:700;color:#1f7a7a;letter-spacing:.5px;font-size:.85em;margin-bottom:6px;">QUICK ANSWER</div>
+      <p style="margin:8px 0 2px;"><strong>Does Oracle Fusion Sales have a customer 360 screen?</strong></p>
+      <p style="margin:0 0 6px;">Not a separate screen with that name. The account page is the 360 view of one customer: panels for contacts, service requests, assets and more, and, once the account is linked to its financial customer, orders, subscription products and invoices. Which panels appear depends on the setup.</p>
+      <p style="margin:8px 0 2px;"><strong>What is survivorship in Oracle Customer Data Management?</strong></p>
+      <p style="margin:0 0 6px;">The rules that decide what the merged "golden" record keeps when duplicates are merged. Set Master Record rules pick which record survives; Set Attribute Value rules pick the best value for each detail, often by source system confidence: a score from 0 to 100 that says how much each source is trusted for each attribute.</p>
+      <p style="margin:8px 0 2px;"><strong>What does a knowledge graph add on top of Oracle?</strong></p>
+      <p style="margin:0 0 6px;">It connects every customer using one shared dictionary (an ontology), checks the data with quality rules (SHACL), and lets one question run across all customers at once (SPARQL). In this chapter that graph is the author's own design built on Oracle's data, not an Oracle feature.</p>
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#1f7a7a; background-color:#eef8f7;">
+      <strong>By the end of this chapter you can explain:</strong>
+      <ol style="margin:8px 0 0 22px; line-height:1.6;">
+        <li>How matching and survivorship turn three versions of a customer into one golden record that remembers where each detail came from (lineage).</li>
+        <li>Why the Oracle Fusion Sales account page is a 360 of <em>one</em> customer, and what a knowledge graph adds across <em>all</em> of them.</li>
+        <li>What an ontology, a quality rule and a business definition are, and how an AI assistant uses them to give a next best action it can explain.</li>
+      </ol>
+    </div>
+
+    <div class="scenario-box">
+      <strong>Business Scenario:</strong> <strong>ABC Corporation</strong>, a
+      vending solutions provider in Denver, sells vending machines as a
+      subscription service. One of James's customers,
+      <strong>Route 66 Automobiles</strong>, a car dealership group, has a
+      Classic beverage machine at its Lakewood showroom that has stopped
+      cooling, and last month's invoice was paid 18 days late. Another,
+      <strong>Berkley Automobiles</strong> (from Chapter 7), is doing fine.
+      James has dozens of customers. Which one should he call today?
+    </div>
+
+    <div class="scenario-box" style="border-left-color:#3a5bd9; background-color:#f0f4ff;">
+      <strong>A note on accuracy:</strong> The Oracle parts of this chapter
+      follow Oracle's documentation for Customer Data Management (matching,
+      source system confidence, survivorship rules, merge), the Oracle Sales
+      account page and contact preferences. Three points are easy to get wrong:
+      <br>• <strong>Addresses and contacts aren't chosen by confidence
+      scores.</strong> When duplicates merge, their child records (contact
+      points, relationships, cross-references) move to the master record, and
+      addresses are merged, transferred or removed in the merge review.
+      <br>• <strong>The matching threshold is a setting.</strong> It runs from
+      0 to 100, and Oracle's own topics show different defaults (90 in one, 50
+      in another), so in this story ABC sets it to 90 on purpose.
+      <br>• <strong>Oracle lets you call or email a contact whose preference is
+      unknown.</strong> Nina's quality rule (Scene 11) is deliberately stricter:
+      a company policy, not Oracle behaviour.
+      <br>The ontology, the quality rules, the needs-a-call rule and the AI
+      assistant's queries are <strong>the author's own design</strong>, built on
+      those Oracle ideas. Oracle Fusion stores this data in relational tables,
+      not in a graph. All names, numbers and records are illustration.
+    </div>
+
+    <div class="characters-box">
+      <h3>👥 Characters in This Chapter</h3>
+      <p><strong>James Mitchell</strong> — Sales Representative, ABC Corporation<br>
+      <strong>Dana Brooks</strong> — Data Steward, ABC Corporation<br>
+      <strong>Nina Alvarez</strong> — Knowledge Engineer, ABC Corporation<br>
+      <strong>Ray Castillo</strong> — General Manager, Route 66 Automobiles<br>
+      <strong>Marcus Bell</strong> — Service Manager, Route 66 Automobiles (named only)<br>
+      ABC's sales, billing and service teams (not named)</p>
+    </div>
+
+    <h2>Watch the Video (9 min)</h2>
+    <div class="storyboard" id="video">
+      <video controls preload="none" playsinline width="1024" height="576"
+             poster="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph-poster.jpg"
+             style="width:100%;height:auto;border-radius:8px;background:#000;">
+        <source src="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" default
+               src="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph.vtt">
+        <a href="https://veniltirou.github.io/lead-to-revenue-storyboard/videos/media/customer-360-knowledge-graph.mp4">Download the video</a>
+      </video>
+      <p class="tip">Captions available (CC). Narration: AI voice reading the
+      author's script. The scenes below follow the video, with more detail.</p>
+    </div>
+
+    <h2>Part 1 — James's Question</h2>
+
+    <h2>Scene 1 — Meet the Team</h2>
+    <div class="storyboard">
+      <img src="Scene01.webp" alt="Meet the team at ABC Corporation, vending solutions, Denver: James Mitchell, Sales Representative, asks the AI assistant who to call; Dana Brooks, Data Steward, keeps every customer record trustworthy; Nina Alvarez, Knowledge Engineer, connects customer data so people and computers understand it" width="1024" height="576" fetchpriority="high" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> three
+      people, three everyday jobs. <strong>James</strong> sells and looks after
+      customers. <strong>Dana</strong> keeps one trustworthy record for every
+      customer. <strong>Nina</strong> connects those records so that both
+      people and computers read them the same way. Each one's work builds on
+      the one before.</div>
+    </div>
+
+    <h2>Scene 2 — Who Needs a Call Today? <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(AI assistant)</span></h2>
+    <div class="storyboard">
+      <img src="Scene02.webp" alt="James at his desk asks the AI assistant on his monitor: Which customers need a call today? It answers: Route 66 Automobiles, Inc. Needs a call. Call Ray by phone" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> James
+      starts every day with the same question. Today the answer is
+      <strong>Route 66 Automobiles: call Ray, by phone</strong>. The rest of
+      the chapter explains why Route 66, why Ray, why the phone, and how the
+      assistant knows.</div>
+    </div>
+
+    <h2>Part 2 — Dana: One Golden Record</h2>
+
+    <h2>Scene 3 — Dana, the Data Steward <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Customer Data Management)</span></h2>
+    <div class="storyboard">
+      <img src="Scene03.webp" alt="Dana at her desk; her monitor shows three duplicate customer records flowing into one record marked with a star" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Dana's job
+      is <strong>one trusted record for every customer</strong>. Customer data
+      arrives from many systems, and each system has its own copy. Without a
+      data steward, the same customer exists three times and nobody knows which
+      copy is right.</div>
+    </div>
+
+    <h2>Scene 4 — Three Versions of One Customer</h2>
+    <div class="storyboard">
+      <img src="Scene04.webp" alt="Three source records: the old sales system has Route 66 Autos; the billing system has Route 66 Automobiles Inc with a head office in Denver, CO (bill-to) and the Lakewood showroom (ship-to); Dun and Bradstreet has Route 66 Automobiles, Inc. A note: in Oracle, every customer is a party; Route 66 Automobiles is an organization party" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> ABC's
+      information about Route 66 came from three places: the
+      <strong>old sales system</strong>, the <strong>billing system</strong>,
+      and <strong>Dun &amp; Bradstreet</strong>, a company that sells business
+      data. Each spells the name a little differently. The billing system also
+      holds two addresses: the <strong>head office in Denver</strong>, where
+      invoices go (bill-to), and the <strong>Lakewood showroom</strong>, where
+      machines are delivered (ship-to).
+      <br><br>
+      In Oracle, a customer like Route 66 is a <strong>party</strong>: an
+      <strong>organization party</strong>. People are parties too:
+      <strong>person parties</strong>.</div>
+    </div>
+
+    <h2>Scene 5 — Matching: Are These the Same Company?</h2>
+    <div class="storyboard">
+      <img src="Scene05.webp" alt="Matching: the old sales system record scores 92, the billing system record 97 and the Dun and Bradstreet record 100. All above 90, so they are the same company. Oracle compares names, addresses and IDs and scores how alike the records are, from 0 to 100" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> before
+      anything merges, Oracle <strong>matches</strong>: it compares names,
+      addresses and identifiers and gives each pair a score from 0 to 100.
+      Records that score at or above the <strong>threshold</strong> are treated
+      as likely duplicates. ABC set its threshold to 90; these three score 92,
+      97 and 100, so they're the same company.</div>
+    </div>
+
+    <h2>Scene 6 — Survivorship: One Golden Record, With Its Lineage</h2>
+    <div class="storyboard">
+      <img src="Scene06.webp" alt="Golden record for Route 66 Automobiles: legal name Route 66 Automobiles, Inc. from Dun and Bradstreet, confidence 95; main phone 303-555-0100 from the billing system, confidence 90; bill-to address Head office, Denver, CO and ship-to address Lakewood showroom, both moved over in the merge; linked to source records R66-0042, CUST-10442 and DNB-000066066. Lineage: the trail of which source supplied each detail, and why" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong>
+      <strong>survivorship</strong> builds the golden record detail by detail.
+      Each source system has a <strong>confidence score</strong> for each
+      detail, from 0 to 100. Dun &amp; Bradstreet is trusted most for the legal
+      name (95), so the name becomes <em>Route 66 Automobiles, Inc.</em> The
+      billing system is trusted most for the main phone (90), so its number
+      wins. Highest score wins, detail by detail.
+      <br><br>
+      Addresses and contacts aren't scored: they <strong>move over in the
+      merge</strong>, so the golden record keeps both the Denver bill-to and
+      the Lakewood ship-to. It also keeps links back to all three source
+      records. That trail of where each detail came from, and why, is called
+      <strong>lineage</strong>. Dana keeps this trustworthy every day, not just
+      once.</div>
+      <table class="concepts">
+        <tr><th>Detail</th><th>Old sales system</th><th>Billing system</th><th>Dun &amp; Bradstreet</th><th>Winner</th></tr>
+        <tr><td>Legal name</td><td>40</td><td>70</td><td><strong>95</strong></td><td>Route 66 Automobiles, Inc.</td></tr>
+        <tr><td>Main phone</td><td>55</td><td><strong>90</strong></td><td>60</td><td>303-555-0100</td></tr>
+      </table>
+      <p class="tip">Confidence scores are set by an administrator in Manage
+      Source System Confidence. The losing scores here are illustration.</p>
+    </div>
+
+    <h2>Part 3 — Oracle Fusion Sales: The 360 of One Customer</h2>
+
+    <h2>Scene 7 — The Account Page <span style="font-weight:400;font-size:0.78em;color:#6B5B95;">(Oracle Fusion Sales)</span></h2>
+    <div class="storyboard">
+      <img src="Scene07.webp" alt="Route 66 Automobiles, Inc. account page, owner James. Points of contact: Ray Castillo, General Manager, added by James while working the deal, phone OK to call, email no sales email; Marcus Bell, Service Manager, came over from the old sales system, email preference unknown. Addresses: head office Denver bill-to, Lakewood showroom ship-to. Service requests: 1 open. Assets: BV-66101 Classic beverage machine at Lakewood showroom. Subscriptions: SUB-1866 active, once linked" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> with one
+      golden record, Oracle Fusion Sales shows James a 360 view of Route 66 on
+      one page, in panels. James is the <strong>owner</strong>. The two
+      addresses are there, and the machine at Lakewood under
+      <strong>Assets</strong>.
+      <br><br>
+      Route 66 has two points of contact. <strong>Ray Castillo</strong>, the
+      general manager, was added by James while working the deal.
+      <strong>Marcus Bell</strong>, the service manager, came over from the
+      old sales system. Beside each phone and email, an icon shows whether it's
+      OK to get in touch: Ray's phone is <strong>OK to call</strong>, but he
+      asked for <strong>no sales emails</strong>. Marcus's email has no
+      preference recorded.
+      <br><br>
+      The <strong>Service Requests</strong> panel shows one open request, and
+      once the account is linked to its financial customer, subscriptions and
+      invoices appear too. A full picture, of <strong>one customer at a
+      time</strong>.</div>
+    </div>
+
+    <h2>Part 4 — Nina: The Knowledge Graph</h2>
+
+    <h2>Scene 8 — Dots and Lines</h2>
+    <div class="storyboard">
+      <img src="Scene08.webp" alt="Nina draws on a whiteboard: Route 66 in the middle, connected to Ray Castillo (contact, GM), Marcus Bell (contact, service manager), Denver (bill-to site), Lakewood (ship-to site), SUB-1866 (subscription), BV-66101 (asset, machine) and SR-2041 (service request)" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> James has
+      dozens of customers, and checking every account page every week isn't
+      realistic. Enter <strong>Nina</strong>, ABC's knowledge engineer. She
+      builds on Dana's golden records and turns them into a
+      <strong>knowledge graph</strong>: a picture made of dots and lines. Every
+      customer, person or thing is a dot; every connection is a line. Here is
+      her first sketch for Route 66.</div>
+    </div>
+
+    <h2>Scene 9 — First, a Dictionary (the Ontology)</h2>
+    <div class="storyboard">
+      <img src="Scene09.webp" alt="Step 1, a dictionary of dots and lines. Kinds of dots: customer, person, role, phone, email, preference, site, subscription, machine, service request, invoice. Kinds of lines: works as, reached by, owns, located at, covered by, about. Knowledge engineers call this dictionary an ontology" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> before
+      drawing anything, Nina writes a <strong>dictionary</strong>: the kinds of
+      dots allowed and the kinds of lines that can join them. Knowledge
+      engineers call it an <strong>ontology</strong>. It keeps every team, and
+      every computer, using the same words the same way. In the companion code
+      it is the file <code>ontology.ttl</code>, written in RDF and OWL.</div>
+    </div>
+
+    <h2>Scene 10 — Route 66's Graph, Piece by Piece</h2>
+    <div class="storyboard">
+      <img src="Scene10.webp" alt="Route 66's graph: Ray Castillo and Marcus Bell connect through their roles, General Manager and Service Manager; Ray's phone is OK for a sales call and his email says no sales email; James is the owner; the head office in Denver is the bill-to site and the Lakewood showroom the ship-to site; subscription SUB-1866 is active, from Subscription Management; machine BV-66101 is from the installed base; SR-2041 is open, high severity, not cooling, from Service; an invoice was paid 18 days late, from Receivables" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Route 66
+      goes in the middle. Ray and Marcus are person dots, but they don't
+      connect straight to Route 66: each connects through a
+      <strong>role</strong>. The role is its own dot because jobs change: if Ray
+      moved on, his work phone would stay with Route 66. (Oracle's party model
+      works the same way: a contact relationship can itself be a party.)
+      <br><br>
+      Ray's phone and email hang off his role, each with its
+      <strong>preference</strong>. Then the two sites from Dana's golden record,
+      two of Route 66's eleven, and James as the owner. Next, what other Oracle
+      Fusion applications know: an active <strong>subscription</strong> from
+      Subscription Management, the <strong>machine</strong> from the installed
+      base, an <strong>open, high-severity service request</strong> on that
+      machine from Service, and last month's <strong>invoice, paid 18 days
+      late</strong>, from Receivables. Because Nina builds on Dana's golden
+      record, every detail keeps its lineage.</div>
+    </div>
+
+    <h2>Scene 11 — Quality Rules (SHACL)</h2>
+    <div class="storyboard">
+      <img src="Scene11.webp" alt="Step 3, quality rules check every refresh. The rule: every phone and email needs a recorded preference before anyone uses it. It flags Marcus Bell's email: no preference recorded, so don't email him yet. Written in a standard called SHACL" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> quality
+      rules run every time the graph refreshes. Nina's rule says every phone
+      and email needs a recorded preference before anyone uses it. It catches
+      <strong>Marcus</strong>: his email came over from the old sales system
+      with no preference, so nobody emails him until someone asks. These rules
+      are written in a standard called <strong>SHACL</strong>.
+      <br><br>
+      <em>Remember:</em> Oracle itself would let you email Marcus. This rule is
+      ABC's own, stricter policy.</div>
+    </div>
+
+    <h2>Scene 12 — One Meaning for "Needs a Call"</h2>
+    <div class="storyboard">
+      <img src="Scene12.webp" alt="Nina at a screen with ABC's sales, billing and service teams. The screen reads: Customer needs to be called when there is an open high-severity request, a late payment, or a subscription ending soon" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> Nina sits
+      down with ABC's <strong>sales, billing and service teams</strong> to agree
+      one meaning for "needs a call". They decide: an open high-severity
+      service request, a late payment, or a subscription ending within six
+      months. Before, each team had its own idea. Now there's one, written down
+      as the <strong>needs-a-call rule</strong>. One agreed meaning is what
+      lets a computer act on connected data the way every team expects.</div>
+    </div>
+
+    <h2>Scene 13 — Every Customer, Refreshed Every Night</h2>
+    <div class="storyboard">
+      <img src="Scene13.webp" alt="Step 4, every customer, refreshed every night: Route 66 Automobiles' graph beside Berkley Automobiles' graph, both built from the same dictionary. Refreshed every night, then connected to the AI assistant" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> it's not
+      just Route 66. Every customer gets a graph from the
+      <strong>same dictionary</strong>. Berkley Automobiles: James is the owner
+      here too, one site in Berkley, an active subscription, a machine covered
+      by it, invoices paid on time and no open service requests. Nina sets every
+      graph to refresh each night and connects the AI assistant to them.</div>
+    </div>
+
+    <h2>Part 5 — The Next Best Action</h2>
+
+    <h2>Scene 14 — The Assistant Checks the Rule Against Every Graph</h2>
+    <div class="storyboard">
+      <img src="Scene14.webp" alt="The AI assistant checks the needs-a-call rule: Route 66 matches an open high-severity request and a late payment; Berkley matches nothing and is not on the list. Next best action: who, Route 66, Ray Castillo; how, phone, OK to call; why, open high-severity request and late payment" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> when James
+      asks, the assistant doesn't guess. It checks the needs-a-call rule against
+      every customer's graph, following the lines. Route 66 matches twice: the
+      open high-severity request and the late payment. It then follows Route 66
+      to Ray, to his phone, to his preference: <strong>OK to call</strong>.
+      Berkley matches nothing. That's a <strong>next best action</strong>: who
+      to contact, how, and why. In the companion code it is the SPARQL query
+      <code>06-who-needs-a-call.rq</code>.</div>
+    </div>
+
+    <h2>Scene 15 — James Double-Checks</h2>
+    <div class="storyboard">
+      <img src="Scene15.webp" alt="James at his desk; his monitor shows Next best action: Call Ray Castillo, Route 66 Automobiles, General Manager. Phone 303-555-0166, OK to call. Email: no sales email. Why: open high-severity request, late payment" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> James now
+      knows <strong>why</strong> Route 66 is on his list. He opens the account
+      in Oracle Fusion Sales to double-check, and there's the service request.
+      An answer that comes with its reasons is one a person can trust and
+      verify.</div>
+    </div>
+
+    <h2>Scene 16 — The Call</h2>
+    <div class="storyboard">
+      <img src="Scene16.webp" alt="Split screen: on the left, ABC Corporation, James on the phone at his desk; on the right, Route 66 Automobiles, Ray Castillo smiling on his phone in the showroom" width="1024" height="576" loading="lazy" decoding="async" />
+      <p class="tip">📱 On mobile? Pinch to zoom to read the details clearly.</p>
+      <div class="what-it-shows"><strong>What this shows:</strong> James
+      follows the assistant's advice and calls Ray. First, he
+      <strong>reassures</strong> him: the service team is already on the cooling
+      problem, and it'll be fixed soon. Ray feels looked after, and Route 66
+      stays a happy customer. Only then does James mention that a
+      <strong>Premium machine</strong>, a newer cooler, may be worth
+      considering, and offers to follow up once the repair is done. Keep the
+      customer first; the upsell comes second.</div>
+    </div>
+
+    <h2>Run It Yourself</h2>
+    <div class="what-it-shows">
+      Everything in Part 4 and Part 5 runs. The
+      <a href="https://github.com/veniltirou/lead-to-revenue-storyboard/tree/main/customer-360-knowledge-graph" target="_blank">companion folder on GitHub</a>
+      holds the dictionary (<code>ontology.ttl</code>), the data for Route 66,
+      Berkley and two more customers (<code>data.ttl</code>), eight quality
+      rules (<code>shapes.ttl</code>), six SPARQL questions and a short Python
+      script that runs them all. No Python on your computer? Open the
+      repository in a GitHub Codespace and run:
+      <pre style="background:#1c2b4a;color:#fff;padding:12px 14px;border-radius:6px;overflow-x:auto;margin:10px 0 6px;">cd customer-360-knowledge-graph
+pip install -r requirements.txt
+python run.py</pre>
+      The validation finds exactly one problem, Marcus's email, and the
+      who-needs-a-call question returns Route 66 and Ray, by phone. The README
+      walks through four tested exercises, such as fixing Marcus's missing
+      preference, or winning back a lost customer and watching the same
+      questions pick it up without changing a single query.
+    </div>
+
+    <h2>Check Yourself</h2>
+    <div class="what-it-shows">
+      <strong>Question:</strong> Tomorrow, Berkley Automobiles pays an invoice
+      20 days late, and someone records Marcus's email preference as OK to
+      Email. What changes in James's next best actions?
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; color:#c74b00; font-weight:bold;">Show the answer</summary>
+        <p style="margin-top:8px;">Berkley now matches the needs-a-call rule
+        (a late payment), so after the nightly refresh it joins
+        <strong>Route 66</strong> on James's list, with "late payment" as the
+        reason. The assistant then looks for a Berkley contact whose phone or
+        email is OK to use, just as it did for Ray. The quality rule no longer flags Marcus, so his email can be
+        used. Nothing about the rule or the dictionary had to change: only the
+        data did. That's the point of agreeing one meaning once.</p>
+      </details>
+    </div>
+
+    <h2>Why This Chapter Matters</h2>
+    <div class="what-it-shows">
+      <strong>The takeaway:</strong> an AI assistant is only as good as the data
+      and the meaning behind it. <strong>Dana's survivorship</strong> gives each
+      customer one golden record, with its lineage. <strong>Oracle Fusion
+      Sales</strong> shows one customer at a time. <strong>Nina's knowledge
+      graph</strong> connects them all with one dictionary, quality rules and
+      one agreed meaning. And the <strong>AI assistant</strong> reads that graph
+      to tell James what to do next, and why.
+      <br><br>
+      Oracle is the foundation; the graph on top is a design choice. A
+      consultant who understands both can explain where a recommendation came
+      from, which is the first question every sales leader asks of an AI.
+    </div>
+
+    <h2>Concepts Covered</h2>
+    <table class="concepts">
+      <tr><th>Concept</th><th>What it means</th><th class="panelref">Scene</th></tr>
+      <tr><td>Party</td><td>Oracle's word for anyone ABC deals with: an organization party (Route 66) or a person party (Ray).</td><td class="panelref">4, 7</td></tr>
+      <tr><td>Matching</td><td>Scoring how alike two records are, from 0 to 100; at or above the threshold, they are likely duplicates.</td><td class="panelref">5</td></tr>
+      <tr><td>Source system confidence</td><td>How much a source system is trusted for one attribute, from 0 to 100, set by an administrator.</td><td class="panelref">6</td></tr>
+      <tr><td>Survivorship</td><td>Rules that pick the surviving record (Set Master Record) and the best value for each detail (Set Attribute Value) when duplicates merge.</td><td class="panelref">6</td></tr>
+      <tr><td>Golden record and lineage</td><td>The one trusted record, plus the trail of which source supplied each detail and why.</td><td class="panelref">6</td></tr>
+      <tr><td>Account page (customer 360)</td><td>The Oracle Fusion Sales page with panels for one customer's contacts, addresses, service requests, assets and, once linked, subscriptions and invoices.</td><td class="panelref">7</td></tr>
+      <tr><td>Contact preference</td><td>OK, Do Not, or none recorded, for each phone and email; shown as an icon beside it.</td><td class="panelref">7, 10, 11</td></tr>
+      <tr><td>Knowledge graph</td><td>Customers, people and things as dots, connections as lines, so questions can follow the lines.</td><td class="panelref">8, 10</td></tr>
+      <tr><td>Ontology</td><td>The dictionary of allowed dots and lines that keeps every team and computer using the same words.</td><td class="panelref">9</td></tr>
+      <tr><td>Quality rule (SHACL)</td><td>A check that runs on every refresh and flags data that breaks an agreed rule.</td><td class="panelref">11</td></tr>
+      <tr><td>Business definition</td><td>One agreed meaning across teams, here the needs-a-call rule.</td><td class="panelref">12</td></tr>
+      <tr><td>Next best action</td><td>Who to contact, how, and why, derived from the graph and the agreed rule.</td><td class="panelref">14, 15</td></tr>
+    </table>
+
+    <p class="tip" style="margin-top:20px;">Sources: Oracle documentation —
+      <a href="https://docs.oracle.com/en/cloud/saas/customer-data-management/faicd/enterprise-data-quality-matching-configurations.html" target="_blank">Enterprise Data Quality Matching Configurations</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/customer-data-management/fagcd/best-practices-for-mapping-matching-attributes.html" target="_blank">Best Practices for Mapping Matching Attributes</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/customer-data-management/fagcd/overview-of-duplicate-resolution-setup.html" target="_blank">Overview of Duplicate Resolution Setup</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/sales/oacdm/survivorship-rules.html" target="_blank">Survivorship Rules</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/sales/oacdm/define-source-system-confidence.html" target="_blank">Define Source System Confidence</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/sales/fasqa/how-source-system-confidence-levels-work-with-survivorship-rules.html" target="_blank">How Source System Confidence Levels Work With Survivorship Rules</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/sales/fadsu/the-related-objects-of-accounts.html" target="_blank">The Related Objects of Accounts</a>,
+      <a href="https://docs.oracle.com/en/cloud/saas/sales/fadsu/preferences-for-calling-and-email.html" target="_blank">Contact Preferences for Calling and Email</a>.
+      Illustrative representation — not an actual product screenshot.</p>
+
+    <!-- PREV / NEXT NAVIGATION -->
+    <div class="chapter-nav">
+      <a class="prev"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/order-to-cash-berkley/">
+        <div class="nav-label">← Previous chapter</div>
+        <div class="nav-title">Chapter 7: Order to Cash: Berkley Automobiles</div>
+      </a>
+      <a class="next"
+         href="https://veniltirou.github.io/lead-to-revenue-storyboard/docs/">
+        <div class="nav-label">Explore more →</div>
+        <div class="nav-title">Site Map: all chapters and tracks</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>Created by <a href="https://www.linkedin.com/in/veniltirou"
+         target="_blank">Venil Tirou</a> — Oracle CX Functional Consultant</p>
+      <p style="margin-top:6px;">© 2026 Venil Tirou. All rights reserved.
+      This is an independently created educational resource.
+      Not affiliated with or endorsed by Oracle Corporation.</p>
+    </div>
+
+  </main>
+  <script src="https://veniltirou.github.io/lead-to-revenue-storyboard/assets/sidebar.js" defer></script>
+</body>
+</html>

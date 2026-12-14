@@ -1,0 +1,137 @@
+# SHACL shapes: the data-quality rules for the customer graph.
+# The ontology says what things MEAN. Shapes say what valid data must LOOK LIKE.
+# pySHACL checks data.ttl against these shapes and reports every failure.
+
+@prefix c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp:  <https://veniltirou.github.io/lead-to-revenue-storyboard/shapes/> .
+
+# Rule 1. Every organization has exactly one legal name, and is backed by at
+# least one source record. A golden record with no lineage can't be trusted.
+shp:OrganizationShape a sh:NodeShape ;
+    sh:targetClass c360:Organization ;
+    sh:property [
+        sh:path c360:legalName ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "An organization needs exactly one legal name." ;
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath c360:resolvedInto ] ;   # follow the arrow backwards
+        sh:minCount 1 ;
+        sh:message "Golden record has no source record: its lineage is missing." ;
+    ] .
+
+# Rule 2. Consent before contact: every contact point must carry at least one
+# consent preference. No consent recorded means no one may use it.
+shp:ContactPointShape a sh:NodeShape ;
+    sh:targetClass c360:ContactPoint ;      # also covers Email and Phone (subclasses)
+    sh:property [
+        sh:path c360:value ;
+        sh:minCount 1 ;
+        sh:message "A contact point needs a value (the address or number)." ;
+    ] ;
+    sh:property [
+        sh:path c360:hasPreference ;
+        sh:minCount 1 ;
+        sh:message "No consent recorded for this contact point. It must not be used for outreach until a preference is captured." ;
+    ] .
+
+# Rule 3. A preference names one purpose and one consent status, from fixed lists.
+shp:ContactPreferenceShape a sh:NodeShape ;
+    sh:targetClass c360:ContactPreference ;
+    sh:property [
+        sh:path c360:purpose ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( c360:Marketing c360:Service ) ;
+        sh:message "Purpose must be Marketing or Service." ;
+    ] ;
+    sh:property [
+        sh:path c360:consentStatus ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( c360:OptIn c360:OptOut ) ;
+        sh:message "Consent status must be OptIn or OptOut." ;
+    ] .
+
+# Rule 4. A contact relationship links exactly one person to exactly one organization.
+shp:ContactRelationshipShape a sh:NodeShape ;
+    sh:targetClass c360:ContactRelationship ;
+    sh:property [
+        sh:path c360:contact ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c360:Person ;
+        sh:message "A contact relationship needs exactly one person." ;
+    ] ;
+    sh:property [
+        sh:path c360:contactOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c360:Organization ;
+        sh:message "A contact relationship needs exactly one organization." ;
+    ] .
+
+# Rule 5. Every site has at least one purpose: bill-to, ship-to or sell-to.
+shp:SiteShape a sh:NodeShape ;
+    sh:targetClass c360:Site ;
+    sh:property [
+        sh:path c360:sitePurpose ;
+        sh:minCount 1 ;
+        sh:in ( c360:BillTo c360:ShipTo c360:SellTo ) ;
+        sh:message "A site needs at least one purpose: BillTo, ShipTo or SellTo." ;
+    ] .
+
+# Rule 6. A source record says which system it came from and its ID there,
+# and resolves into at most one golden record.
+shp:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass c360:SourceRecord ;
+    sh:property [
+        sh:path c360:fromSourceSystem ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c360:SourceSystem ;
+        sh:message "A source record needs exactly one source system." ;
+    ] ;
+    sh:property [
+        sh:path c360:sourceReference ;
+        sh:minCount 1 ;
+        sh:message "A source record needs its ID in the source system." ;
+    ] ;
+    sh:property [
+        sh:path c360:resolvedInto ;
+        sh:maxCount 1 ;
+        sh:message "A source record can resolve into only one golden record." ;
+    ] .
+
+# Rule 7. Survivorship decisions are traceable: which source won, with a
+# confidence between 0 and 100 (the same range Oracle CDM uses).
+shp:AttributeDecisionShape a sh:NodeShape ;
+    sh:targetClass c360:AttributeDecision ;
+    sh:property [
+        sh:path c360:wonFrom ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class c360:SourceRecord ;
+        sh:message "A survivorship decision must name the source record that won." ;
+    ] ;
+    sh:property [
+        sh:path c360:confidence ;
+        sh:minCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ; sh:maxInclusive 100 ;
+        sh:message "Confidence must be a whole number from 0 to 100." ;
+    ] .
+
+# Rule 8. A subscription has a start and an end, and starts before it ends.
+shp:SubscriptionShape a sh:NodeShape ;
+    sh:targetClass c360:Subscription ;
+    sh:property [
+        sh:path c360:startDate ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:lessThan c360:endDate ;
+        sh:message "A subscription needs a start date before its end date." ;
+    ] ;
+    sh:property [
+        sh:path c360:endDate ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "A subscription needs an end date." ;
+    ] .

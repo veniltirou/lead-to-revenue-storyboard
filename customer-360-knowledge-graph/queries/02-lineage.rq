@@ -1,0 +1,27 @@
+# Query 2. Lineage: which source records became Route 66's golden record,
+# and which source won each surviving attribute.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+PREFIX ex:   <https://veniltirou.github.io/lead-to-revenue-storyboard/data/>
+
+SELECT ?attribute ?survivingValue ?wonFromSystem ?confidence ?sourceRecords
+WHERE {
+  ?d a c360:AttributeDecision ;
+     c360:forRecord ex:route66 ;
+     c360:attributeName ?attribute ;
+     c360:survivingValue ?survivingValue ;
+     c360:confidence ?confidence ;
+     c360:wonFrom ?rec .
+  ?rec c360:fromSourceSystem ?sys .
+  ?sys c360:title ?wonFromSystem .
+  {
+    SELECT (GROUP_CONCAT(?label; separator=" | ") AS ?sourceRecords)
+    WHERE {
+      ?r c360:resolvedInto ex:route66 ;
+         c360:fromSourceSystem/c360:title ?sysName ;
+         c360:sourceReference ?ref ;
+         c360:matchScore ?score .
+      BIND(CONCAT(?sysName, " ", ?ref, " (match ", STR(?score), ")") AS ?label)
+    }
+  }
+}
+ORDER BY ?attribute

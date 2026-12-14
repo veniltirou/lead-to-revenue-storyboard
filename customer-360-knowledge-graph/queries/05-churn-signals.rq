@@ -1,0 +1,39 @@
+# Query 5. Churn-risk signals for active customers, as of 2026-12-12
+# (the date is fixed in the overdue filter below so results are repeatable).
+# Signals, not a verdict: open service requests, late or overdue invoices,
+# and an open upsell. A person (or a model) decides what they add up to.
+PREFIX c360: <https://veniltirou.github.io/lead-to-revenue-storyboard/ontology/c360#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?organization ?openSRs ?highSeverityOpen ?paidLate ?overdueUnpaid ?openOpportunities
+WHERE {
+  ?org a c360:Organization ; c360:legalName ?organization .
+  FILTER EXISTS { ?s a c360:Subscription ; c360:forCustomer ?org ; c360:status c360:Active }
+  {
+    SELECT ?org (COUNT(?sr) AS ?openSRs) (SUM(IF(BOUND(?sev) && ?sev = c360:High, 1, 0)) AS ?highSeverityOpen)
+    WHERE { ?org a c360:Organization .
+            OPTIONAL { ?sr a c360:ServiceRequest ; c360:forCustomer ?org ; c360:status c360:Open ; c360:severity ?sev } }
+    GROUP BY ?org
+  }
+  {
+    SELECT ?org (COUNT(?late) AS ?paidLate)
+    WHERE { ?org a c360:Organization .
+            OPTIONAL { ?late a c360:Invoice ; c360:forCustomer ?org ; c360:dueDate ?due ; c360:paidDate ?paid .
+                       FILTER(?paid > ?due) } }
+    GROUP BY ?org
+  }
+  {
+    SELECT ?org (COUNT(?od) AS ?overdueUnpaid)
+    WHERE { ?org a c360:Organization .
+            OPTIONAL { ?od a c360:Invoice ; c360:forCustomer ?org ; c360:dueDate ?due2 .
+                       FILTER NOT EXISTS { ?od c360:paidDate ?any }
+                       FILTER(?due2 < "2026-12-12"^^xsd:date) } }
+    GROUP BY ?org
+  }
+  {
+    SELECT ?org (COUNT(?opp) AS ?openOpportunities)
+    WHERE { ?org a c360:Organization .
+            OPTIONAL { ?opp a c360:Opportunity ; c360:forCustomer ?org ; c360:status c360:Open } }
+    GROUP BY ?org
+  }
+}
