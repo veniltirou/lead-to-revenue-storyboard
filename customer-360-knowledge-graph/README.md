@@ -2,7 +2,7 @@
 
 A small, runnable customer knowledge graph built from the ideas behind Oracle Fusion Customer Data Management: the party model, contact points, consent, source systems and survivorship. It uses W3C standards only (RDF, SHACL, SPARQL) and plain Python, with no database to install.
 
-It's the companion to a chapter in the [Oracle CX Storyboard Series](https://veniltirou.github.io/lead-to-revenue-storyboard/docs/). The customer is **Route 66 Automobiles**, a client of the fictional ABC Corporation.
+It's the companion to [Chapter 8: One Customer, One Meaning](https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/) in the [Oracle CX Storyboard Series](https://veniltirou.github.io/lead-to-revenue-storyboard/docs/), which has the illustrated story and an 8-minute narrated video. The customer is **Route 66 Automobiles**, a client of the fictional ABC Corporation.
 
 ## What it shows, in one minute
 
@@ -141,7 +141,7 @@ Checked against Oracle's documentation in December 2026.
 | Contact preferences: OK, Do Not, or unknown (the default) | Oracle Sales contact preferences for calling and email |
 | Source system and source system reference on every record | Oracle CDM source system setup, for organization (account) and person (contact) data |
 | Survivorship: choose the master record, then each attribute's value; source confidence per source system **per attribute**, 0 to 100 (default 0) | Oracle CDM Set Master Record and Set Attribute Value rules ("Survivorship Rules") and Manage Source System Confidence |
-| Match scores of 92, 97 and 100 | Above Oracle's default matching score threshold of 90 (range 0 to 100) |
+| Match scores of 92, 97 and 100 | Above a score threshold of 90. Oracle sets the threshold per match configuration, from 0 to 100; its topics show different defaults (90 in one, 50 in another), so ABC sets 90 explicitly |
 | James as account owner, Jeff on the sales team | The account owner field and the Show Team command on the Redwood account record |
 | **The ontology, attribute decisions as nodes, SHACL rules, the status and "needs a call" definitions, the agent queries** | **My own design**, built on those ideas. Not an Oracle feature. |
 
