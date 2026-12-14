@@ -2,7 +2,7 @@
 
 A small, runnable customer knowledge graph built from the ideas behind Oracle Fusion Customer Data Management: the party model, contact points, consent, source systems and survivorship. It uses W3C standards only (RDF, SHACL, SPARQL) and plain Python, with no database to install.
 
-It's the companion to [Chapter 8: One Customer, One Meaning](https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/) in the [Oracle CX Storyboard Series](https://veniltirou.github.io/lead-to-revenue-storyboard/docs/), which has the illustrated story and an 8-minute narrated video. The customer is **Route 66 Automobiles**, a client of the fictional ABC Corporation.
+It's the companion to [Chapter 8: Customer 360 as a Knowledge Graph](https://veniltirou.github.io/lead-to-revenue-storyboard/customer-360-knowledge-graph/) in the [Oracle CX Storyboard Series](https://veniltirou.github.io/lead-to-revenue-storyboard/docs/), which has the illustrated story and a 9-minute narrated video. The customer is **Route 66 Automobiles**, a client of the fictional ABC Corporation.
 
 ## What it shows, in one minute
 
